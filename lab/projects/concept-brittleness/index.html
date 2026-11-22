@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Concept Brittleness · MUSE Lab</title>
+  <title>Concept Brittleness: Interpreting Object-Dependent Concept Brittleness in Text-to-Image Diffusion Models · MUSE Lab</title>
   <script>
     /* the language before first paint, as on the lab page: ?lang= → saved choice → browser language */
     (function () {
@@ -22,6 +22,20 @@
   <meta property="og:title" content="Concept Brittleness · MUSE Lab">
   <meta property="og:description" content="Asked for an ink painting, why does an image generator paint grapes in black-and-white ink but always paint a cake in color? We found what makes the result depend on the object being drawn, and fix this “object-level concept brittleness” without any training.">
   <meta property="og:url" content="https://yifanyuan.com/lab/projects/concept-brittleness/">
+  <meta name="citation_title" content="Interpreting Object-Dependent Concept Brittleness in Text-to-Image Diffusion Models">
+  <meta name="citation_author" content="Yifan Yuan">
+  <meta name="citation_author" content="Xiangyu Liu">
+  <meta name="citation_author" content="Hongming Shan">
+  <meta name="citation_author" content="Yu Han">
+  <meta name="citation_author" content="Yu Jiang">
+  <meta name="citation_author" content="Hao Tan">
+  <meta name="citation_author" content="Junping Zhang">
+  <meta name="citation_author" content="Linlin Shen">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_conference_title" content="Proceedings of the ACM International Conference on Multimedia">
+  <meta name="citation_doi" content="10.1145/3767308.3835084">
+  <meta name="citation_abstract_html_url" content="https://yifanyuan.com/lab/projects/concept-brittleness/">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ScholarlyArticle","headline":"Interpreting Object-Dependent Concept Brittleness in Text-to-Image Diffusion Models","url":"https://yifanyuan.com/lab/projects/concept-brittleness/","author":[{"@type":"Person","name":"Yifan Yuan"},{"@type":"Person","name":"Xiangyu Liu"},{"@type":"Person","name":"Hongming Shan"},{"@type":"Person","name":"Yu Han"},{"@type":"Person","name":"Yu Jiang"},{"@type":"Person","name":"Hao Tan"},{"@type":"Person","name":"Junping Zhang"},{"@type":"Person","name":"Linlin Shen"}],"datePublished":"2026","isPartOf":{"@type":"CreativeWork","name":"Proceedings of the ACM International Conference on Multimedia"},"description":"Asked for an ink painting, why does an image generator paint grapes in black-and-white ink but always paint a cake in color? We found what makes the result depend on the object being drawn, and fix this “object-level concept brittleness” without any training.","sameAs":["https://dl.acm.org/doi/10.1145/3767308.3835084","https://github.com/MUSE-AI-Lab/Concept-Brittleness"],"image":"https://yifanyuan.com/images/papers/concept-brittleness.jpg"}</script>
   <meta property="og:image" content="https://yifanyuan.com/images/papers/concept-brittleness.jpg">
   <meta name="theme-color" content="#fbf8f2">
   <link rel="icon" type="image/png" href="../../../images/muse-favicon.png">
@@ -43,14 +57,14 @@
   <div class="washes" aria-hidden="true"><span class="wash w1"></span><span class="wash w2"></span><span class="wash w3"></span><span class="wash w4"></span></div>
 
   <header class="bar is-scrolled">
-    <a class="brand" href="../../"><img src="../../../images/muse-logo.png" width="480" height="435" alt=""><span>MUSE Lab</span></a>
+    <a class="brand" href="../../"><img src="../../../images/muse-logo-192.webp" width="192" height="174" alt=""><span>MUSE Lab</span></a>
     <div class="tools">
       <a class="bar__back" href="../../#work"><svg class="icon" aria-hidden="true"><use href="#i-prev"/></svg><span class="en">All featured work</span><span class="zh">全部代表作</span></a>
       <div class="lang-switch" role="group" aria-label="Language / 语言">
         <button type="button" data-set-lang="en" lang="en">EN</button>
         <button type="button" data-set-lang="zh" lang="zh-CN">中文</button>
       </div>
-      <a class="corner-logo" href="../../"><img src="../../../images/muse-logo.png" width="480" height="435" alt="MUSE Lab"></a>
+      <a class="corner-logo" href="../../"><img src="../../../images/muse-logo-192.webp" width="192" height="174" alt="MUSE Lab"></a>
     </div>
   </header>
 
@@ -137,6 +151,23 @@
           });
         });
       }
+      /* the before/after slider: drag to compare, the buttons switch the example */
+      [].forEach.call(document.querySelectorAll("[data-compare]"), function (c) {
+        var stage = c.querySelector(".compare__stage"), range = c.querySelector(".compare__range");
+        var before = c.querySelector(".compare__before"), after = c.querySelector(".compare__after"), ref = c.querySelector(".compare__ref");
+        range.addEventListener("input", function () { stage.style.setProperty("--k", range.value); });
+        [].forEach.call(c.querySelectorAll(".compare__pick"), function (b) {
+          b.addEventListener("click", function () {
+            before.src = b.getAttribute("data-before");
+            after.src = b.getAttribute("data-after");
+            if (ref) ref.src = b.getAttribute("data-ref");
+            [].forEach.call(c.querySelectorAll(".compare__pick"), function (o) {
+              o.classList.toggle("is-on", o === b);
+              o.setAttribute("aria-pressed", o === b ? "true" : "false");
+            });
+          });
+        });
+      });
     })();
   </script>
   <!-- Statcounter (project 13365820): visits, visitor IPs and a visitor map at statcounter.com -->

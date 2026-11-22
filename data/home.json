@@ -3,7 +3,8 @@
     "photo": {
       "src": "images/yifan-yuan.jpg",
       "width": 1122,
-      "height": 1402
+      "height": 1402,
+      "thumb": "images/yifan-yuan-480.webp"
     },
     "name": {
       "en": "Yifan Yuan",
@@ -113,8 +114,8 @@
   "lab": {
     "name": "MUSE Lab",
     "full": "Multimodal Understanding and Synthesis for Explainability",
-    "en": "My group works on AIGC, multimodal understanding and generation, large language models, retrieval-augmented generation, persona-based language modeling, and emotional agents.",
-    "zh": "实验室聚焦 AIGC、多模态理解与生成、大语言模型、检索增强生成（RAG）、人格化语言建模与情感智能体等方向。"
+    "en": "The lab works in five directions: image and video generation and editing, multimodal understanding and applications, trustworthy LLMs and agents, emotion AI, and embodied AI.",
+    "zh": "实验室有五个研究方向：图像视频生成与编辑、多模态理解与应用、可信大模型与智能体、情感智能、具身智能。"
   },
   "themes": [
     {

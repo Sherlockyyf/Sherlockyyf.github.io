@@ -108,7 +108,53 @@
           "en": "Higher fidelity on COCO, ImageNet and ImageNet-R, and 11.2× faster than PnP and similar methods.",
           "zh": "在 COCO、ImageNet 和 ImageNet-R 上保真度更高，比 PnP 等方法快 11.2 倍。"
         }
-      ]
+      ],
+      "compare": {
+        "before": {
+          "en": "SDEdit (strength 0.7)",
+          "zh": "SDEdit（强度 0.7）"
+        },
+        "after": {
+          "en": "Ours",
+          "zh": "本文方法"
+        },
+        "note": {
+          "en": "Examples from Fig. 9 of the paper: both sides start from the same reference image and prompt. Drag the line to compare.",
+          "zh": "例子来自论文图 9：两边用的是同一张参考图、同一句提示词。左右拖动中间的线来对比。"
+        },
+        "items": [
+          {
+            "label": {
+              "en": "CG style",
+              "zh": "CG 风格"
+            },
+            "ref": "images/papers/semantic-discrepancy/duck-ref.webp",
+            "before": "images/papers/semantic-discrepancy/duck-sdedit.webp",
+            "after": "images/papers/semantic-discrepancy/duck-ours.webp",
+            "size": 320
+          },
+          {
+            "label": {
+              "en": "Papercut style",
+              "zh": "剪纸风格"
+            },
+            "ref": "images/papers/semantic-discrepancy/smile-ref.webp",
+            "before": "images/papers/semantic-discrepancy/smile-sdedit.webp",
+            "after": "images/papers/semantic-discrepancy/smile-ours.webp",
+            "size": 320
+          },
+          {
+            "label": {
+              "en": "Realistic style",
+              "zh": "写实风格"
+            },
+            "ref": "images/papers/semantic-discrepancy/lemon-ref.webp",
+            "before": "images/papers/semantic-discrepancy/lemon-sdedit.webp",
+            "after": "images/papers/semantic-discrepancy/lemon-ours.webp",
+            "size": 384
+          }
+        ]
+      }
     },
     {
       "paper": "surveygraph",
@@ -546,13 +592,21 @@
       "en": "Visual Generation",
       "zh": "视觉生成"
     },
+    "understand": {
+      "en": "Multimodal Understanding",
+      "zh": "多模态理解"
+    },
     "trust": {
       "en": "Trustworthy LLMs & Agents",
       "zh": "可信大模型"
     },
-    "affect": {
-      "en": "Affective & Embodied AI",
-      "zh": "情感与具身智能"
+    "emotion": {
+      "en": "Emotion AI",
+      "zh": "情感智能"
+    },
+    "embodied": {
+      "en": "Embodied AI",
+      "zh": "具身智能"
     }
   },
   "contactIntro": {

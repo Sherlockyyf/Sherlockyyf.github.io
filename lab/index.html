@@ -22,8 +22,8 @@
       }
     })();
   </script>
-  <meta name="description" content="MUSE Lab (Multimodal Understanding and Synthesis for Explainability), led by Yifan Yuan: image and video generation and editing, trustworthy LLMs and agents, multimodal understanding, emotion AI, AI safety and embodied AI.">
-  <meta name="keywords" content="MUSE Lab, Yifan Yuan, 袁一帆, AIGC, diffusion models, image editing, video generation, LLM agents, multimodal LLM, hallucination, emotion AI, AI safety, embodied AI">
+  <meta name="description" content="MUSE Lab (Multimodal Understanding and Synthesis for Explainability), led by Yifan Yuan at the College of Artificial Intelligence, Shenzhen University: image and video generation and editing, multimodal understanding, trustworthy LLMs and agents, emotion AI and embodied AI.">
+  <meta name="keywords" content="MUSE Lab, Yifan Yuan, 袁一帆, AIGC, diffusion models, image editing, video generation, LLM agents, multimodal LLM, hallucination, emotion AI, embodied AI">
   <link rel="canonical" href="https://yifanyuan.com/lab/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="MUSE Lab">
@@ -36,6 +36,26 @@
   <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/fraunces-semibold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="lab.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ResearchOrganization",
+    "name": "MUSE Lab",
+    "alternateName": "Multimodal Understanding and Synthesis for Explainability Lab",
+    "url": "https://yifanyuan.com/lab/",
+    "logo": "https://yifanyuan.com/images/muse-logo.png",
+    "email": "mailto:yifanyuan@szu.edu.cn",
+    "description": "MUSE Lab studies controllable, interpretable and trustworthy generative AI: image and video generation and editing, multimodal understanding, trustworthy LLMs and agents, emotion AI and embodied AI.",
+    "parentOrganization": {
+      "@type": "CollegeOrUniversity",
+      "name": "Shenzhen University",
+      "department": { "@type": "Organization", "name": "College of Artificial Intelligence" }
+    },
+    "member": { "@type": "Person", "name": "Yifan Yuan", "alternateName": "袁一帆", "jobTitle": "Principal Investigator", "url": "https://yifanyuan.com/" },
+    "knowsAbout": ["Image and Video Generation and Editing", "Multimodal Understanding", "Trustworthy LLMs and Agents", "Emotion AI", "Embodied AI"],
+    "sameAs": ["https://github.com/MUSE-AI-Lab"]
+  }
+  </script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" style="display: none">
@@ -64,7 +84,7 @@
   <div class="washes" aria-hidden="true"><span class="wash w1"></span><span class="wash w2"></span><span class="wash w3"></span><span class="wash w4"></span></div>
 
   <header class="bar">
-    <a class="brand" href="#top"><img src="../images/muse-logo.png" width="480" height="435" alt=""><span>MUSE Lab</span></a>
+    <a class="brand" href="#top"><img src="../images/muse-logo-192.webp" width="192" height="174" alt=""><span>MUSE Lab</span></a>
     <nav class="nav" id="nav" aria-label="Sections">
       <a href="#about"><span class="en">About</span><span class="zh">简介</span></a>
       <a href="#research"><span class="en">Research</span><span class="zh">研究方向</span></a>
@@ -88,7 +108,7 @@
         <button type="button" data-set-lang="en" lang="en">EN</button>
         <button type="button" data-set-lang="zh" lang="zh-CN">中文</button>
       </div>
-      <a class="corner-logo" href="#top"><img src="../images/muse-logo.png" width="480" height="435" alt="MUSE Lab"></a>
+      <a class="corner-logo" href="#top"><img src="../images/muse-logo-192.webp" width="192" height="174" alt="MUSE Lab"></a>
       <button type="button" class="menu-btn" aria-controls="nav" aria-expanded="false">
         <span class="menu-btn__bars" aria-hidden="true"><span></span><span></span><span></span></span>
         <span class="vh en">Menu</span><span class="vh zh">菜单</span>
@@ -154,7 +174,7 @@
           </div>
           <div class="pi spotlight reveal">
             <!-- lab-pi:start -->
-            <img class="pi__photo" src="../images/yifan-yuan.jpg" width="1122" height="1402" loading="lazy" alt="Yifan Yuan 袁一帆">
+            <img class="pi__photo" src="../images/yifan-yuan-480.webp" width="1122" height="1402" loading="lazy" alt="Yifan Yuan 袁一帆">
             <div class="pi__body">
               <p class="pi__role"><span class="en">Principal Investigator</span><span class="zh">实验室负责人</span></p>
               <p class="pi__name"><span class="en">Yifan Yuan <span class="pi__alt" lang="zh-CN">袁一帆</span></span><span class="zh">袁一帆 <span class="pi__alt" lang="en">Yifan Yuan</span></span></p>
@@ -444,7 +464,7 @@
         <button type="button" class="chip is-active" data-filter="all" aria-pressed="true"><span class="en">All</span><span class="zh">全部</span><span class="chip__n">11</span></button>
         <button type="button" class="chip chip--visual" data-filter="visual" aria-pressed="false"><span class="chip__seal" aria-hidden="true">绘</span><span class="en">Visual Generation</span><span class="zh">视觉生成</span><span class="chip__n">4</span></button>
         <button type="button" class="chip chip--trust" data-filter="trust" aria-pressed="false"><span class="chip__seal" aria-hidden="true">信</span><span class="en">Trustworthy LLMs &amp; Agents</span><span class="zh">可信大模型</span><span class="chip__n">4</span></button>
-        <button type="button" class="chip chip--affect" data-filter="affect" aria-pressed="false"><span class="chip__seal" aria-hidden="true">情</span><span class="en">Affective &amp; Embodied AI</span><span class="zh">情感与具身智能</span><span class="chip__n">3</span></button>
+        <button type="button" class="chip chip--emotion" data-filter="emotion" aria-pressed="false"><span class="chip__seal" aria-hidden="true">情</span><span class="en">Emotion AI</span><span class="zh">情感智能</span><span class="chip__n">3</span></button>
         <!-- lab-filters:end -->
       </div>
       <div class="years">
@@ -525,23 +545,23 @@
               </div>
               <span class="pitem__seal pitem__seal--visual" aria-hidden="true">绘</span>
             </li>
-            <li class="pitem reveal" id="p-ch7" data-theme="affect">
+            <li class="pitem reveal" id="p-ch7" data-theme="emotion">
               <span class="pitem__venue pitem__venue--muted">Book Chapter 2023</span>
               <div class="pitem__body">
                 <span class="pitem__title">High-Speed Joint Learning of Action Units and Facial Expressions</span>
                 <span class="pitem__authors">Feng Xu, <span class="me">Yifan Yuan</span>, Junping Zhang, James Z. Wang†. Chapter 7 in <em>Modeling Visual Aesthetics, Emotion, and Artistic Style</em>, Springer, 2023.</span>
                 <span class="pitem__extra"><span class="pitem__links"><a href="https://doi.org/10.1007/978-3-031-50269-9_7" target="_blank" rel="noopener">[Paper]</a></span></span>
               </div>
-              <span class="pitem__seal pitem__seal--affect" aria-hidden="true">情</span>
+              <span class="pitem__seal pitem__seal--emotion" aria-hidden="true">情</span>
             </li>
-            <li class="pitem reveal" id="p-ch8" data-theme="affect">
+            <li class="pitem reveal" id="p-ch8" data-theme="emotion">
               <span class="pitem__venue pitem__venue--muted">Book Chapter 2023</span>
               <div class="pitem__body">
                 <span class="pitem__title">ExpressionFlow: A Microexpression Descriptor for Efficient Recognition</span>
                 <span class="pitem__authors">Feng Xu, <span class="me">Yifan Yuan</span>, Junping Zhang, James Z. Wang†. Chapter 8 in <em>Modeling Visual Aesthetics, Emotion, and Artistic Style</em>, Springer, 2023.</span>
                 <span class="pitem__extra"><span class="pitem__links"><a href="https://doi.org/10.1007/978-3-031-50269-9_8" target="_blank" rel="noopener">[Paper]</a></span></span>
               </div>
-              <span class="pitem__seal pitem__seal--affect" aria-hidden="true">情</span>
+              <span class="pitem__seal pitem__seal--emotion" aria-hidden="true">情</span>
             </li>
           </ol>
         </section>
@@ -562,14 +582,14 @@
         <section class="year" data-year="2020">
           <h3 class="year__label reveal">2020</h3>
           <ol class="plist">
-            <li class="pitem reveal" id="p-jig20" data-theme="affect">
+            <li class="pitem reveal" id="p-jig20" data-theme="emotion">
               <span class="pitem__venue">JIG 2020</span>
               <div class="pitem__body">
                 <span class="pitem__title">Spatiotemporal Attention Network for Microexpression Recognition</span>
-                <span class="pitem__authors">Guohao Li, <span class="me">Yifan Yuan</span>, Xianye Ben, Junping Zhang†. Journal of Image and Graphics (中国图象图形学报), 2020, 25(11): 2380–2390.</span>
+                <span class="pitem__authors">Guohao Li, <span class="me">Yifan Yuan</span>, Xianye Ben, Junping Zhang†. Journal of Image and Graphics (<span class="cjk">中国图象图形学报</span>), 2020, 25(11): 2380–2390.</span>
                 <span class="pitem__extra"><span class="pitem__links"><a href="https://doi.org/10.11834/jig.200325" target="_blank" rel="noopener">[Paper]</a></span></span>
               </div>
-              <span class="pitem__seal pitem__seal--affect" aria-hidden="true">情</span>
+              <span class="pitem__seal pitem__seal--emotion" aria-hidden="true">情</span>
             </li>
           </ol>
         </section>
@@ -650,7 +670,7 @@
   </main>
 
   <footer class="foot">
-    <p>© 2026 MUSE Lab · <span class="en">College of Artificial Intelligence, Shenzhen University</span><span class="zh">深圳大学人工智能学院</span></p>
+    <p>© 2026 MUSE Lab · <span class="en">College of Artificial Intelligence, Shenzhen University</span><span class="zh">深圳大学人工智能学院</span><!-- lab-updated:start --> · <span class="en">Last updated Nov 2026</span><span class="zh">最后更新：2026 年 11 月</span><!-- lab-updated:end --></p>
     <a class="to-top" href="#top"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg><span class="en">Back to top</span><span class="zh">回到顶部</span></a>
     <p class="foot__credits"><!-- lab-credits:start --><!-- lab-credits:end --></p>
   </footer>

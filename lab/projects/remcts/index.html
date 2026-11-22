@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ReMCTS · MUSE Lab</title>
+  <title>ReMCTS: Reflect-Enhanced Monte Carlo Tree Search Strategy for Code Generation · MUSE Lab</title>
   <script>
     /* the language before first paint, as on the lab page: ?lang= → saved choice → browser language */
     (function () {
@@ -22,6 +22,16 @@
   <meta property="og:title" content="ReMCTS · MUSE Lab">
   <meta property="og:description" content="Code-writing agents try many programs in a search tree, and every failed branch teaches the others.">
   <meta property="og:url" content="https://yifanyuan.com/lab/projects/remcts/">
+  <meta name="citation_title" content="ReMCTS: Reflect-Enhanced Monte Carlo Tree Search Strategy for Code Generation">
+  <meta name="citation_author" content="Wang Huifei">
+  <meta name="citation_author" content="Huang Xinying">
+  <meta name="citation_author" content="Sun Yiheng">
+  <meta name="citation_author" content="Yifan Yuan">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_conference_title" content="Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing">
+  <meta name="citation_pdf_url" content="https://aclanthology.org/2026.findings-emnlp.293.pdf">
+  <meta name="citation_abstract_html_url" content="https://yifanyuan.com/lab/projects/remcts/">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ScholarlyArticle","headline":"ReMCTS: Reflect-Enhanced Monte Carlo Tree Search Strategy for Code Generation","url":"https://yifanyuan.com/lab/projects/remcts/","author":[{"@type":"Person","name":"Wang Huifei"},{"@type":"Person","name":"Huang Xinying"},{"@type":"Person","name":"Sun Yiheng"},{"@type":"Person","name":"Yifan Yuan"}],"datePublished":"2026","isPartOf":{"@type":"CreativeWork","name":"Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing"},"description":"Code-writing agents try many programs in a search tree, and every failed branch teaches the others.","sameAs":["https://aclanthology.org/2026.findings-emnlp.293/","https://github.com/MUSE-AI-Lab/ReMCTS"],"image":"https://yifanyuan.com/images/papers/remcts.jpg"}</script>
   <meta property="og:image" content="https://yifanyuan.com/images/papers/remcts.jpg">
   <meta name="theme-color" content="#fbf8f2">
   <link rel="icon" type="image/png" href="../../../images/muse-favicon.png">
@@ -43,14 +53,14 @@
   <div class="washes" aria-hidden="true"><span class="wash w1"></span><span class="wash w2"></span><span class="wash w3"></span><span class="wash w4"></span></div>
 
   <header class="bar is-scrolled">
-    <a class="brand" href="../../"><img src="../../../images/muse-logo.png" width="480" height="435" alt=""><span>MUSE Lab</span></a>
+    <a class="brand" href="../../"><img src="../../../images/muse-logo-192.webp" width="192" height="174" alt=""><span>MUSE Lab</span></a>
     <div class="tools">
       <a class="bar__back" href="../../#work"><svg class="icon" aria-hidden="true"><use href="#i-prev"/></svg><span class="en">All featured work</span><span class="zh">全部代表作</span></a>
       <div class="lang-switch" role="group" aria-label="Language / 语言">
         <button type="button" data-set-lang="en" lang="en">EN</button>
         <button type="button" data-set-lang="zh" lang="zh-CN">中文</button>
       </div>
-      <a class="corner-logo" href="../../"><img src="../../../images/muse-logo.png" width="480" height="435" alt="MUSE Lab"></a>
+      <a class="corner-logo" href="../../"><img src="../../../images/muse-logo-192.webp" width="192" height="174" alt="MUSE Lab"></a>
     </div>
   </header>
 
@@ -150,6 +160,23 @@
           });
         });
       }
+      /* the before/after slider: drag to compare, the buttons switch the example */
+      [].forEach.call(document.querySelectorAll("[data-compare]"), function (c) {
+        var stage = c.querySelector(".compare__stage"), range = c.querySelector(".compare__range");
+        var before = c.querySelector(".compare__before"), after = c.querySelector(".compare__after"), ref = c.querySelector(".compare__ref");
+        range.addEventListener("input", function () { stage.style.setProperty("--k", range.value); });
+        [].forEach.call(c.querySelectorAll(".compare__pick"), function (b) {
+          b.addEventListener("click", function () {
+            before.src = b.getAttribute("data-before");
+            after.src = b.getAttribute("data-after");
+            if (ref) ref.src = b.getAttribute("data-ref");
+            [].forEach.call(c.querySelectorAll(".compare__pick"), function (o) {
+              o.classList.toggle("is-on", o === b);
+              o.setAttribute("aria-pressed", o === b ? "true" : "false");
+            });
+          });
+        });
+      });
     })();
   </script>
   <!-- Statcounter (project 13365820): visits, visitor IPs and a visitor map at statcounter.com -->

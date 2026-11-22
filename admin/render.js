@@ -27,8 +27,8 @@
   var NEWS_FIELDS = { date: "", icon: "", en: "", zh: "", lab: true };
   var PUB_FIELDS = {
     id: "", title: "", authors: "", venue: "", type: "conference", details: "", note: "",
-    paper: "", code: "", project: "", theme: "", tag: "",
-    selected: false, image: "", imageWidth: null, imageHeight: null, imageAlt: "",
+    paper: "", code: "", project: "", theme: "", direction: "", tag: "",
+    selected: false, image: "", thumb: "", imageWidth: null, imageHeight: null, imageAlt: "",
     summaryEn: "", summaryZh: "", bibtex: ""
   };
 
@@ -162,12 +162,12 @@
         .join('<span class="title-sep">' + sep + "</span><br>");
     };
     return [
-      '<img class="author__avatar" src="' + attr(photo.src) + '"' +
+      '<img class="author__avatar" src="' + attr(photo.thumb || photo.src) + '"' +
         (photo.width && photo.height ? ' width="' + photo.width + '" height="' + photo.height + '"' : "") +
         ' alt="' + attr([n.en, n.zh].filter(Boolean).join(" ")) + '"' + (ed ? " data-yy-photo" : "") + ">",
       '<div class="author__content">',
-      '  <h3 class="author__name"><span class="en">' + name("en") + ' <span lang="zh-CN">' + name("zh") + "</span></span>" +
-        '<span class="zh">' + name("zh") + " " + name("en") + "</span></h3>",
+      '  <p class="author__name"><span class="en">' + name("en") + ' <span lang="zh-CN">' + name("zh") + "</span></span>" +
+        '<span class="zh">' + name("zh") + " " + name("en") + "</span></p>",
       '  <p class="author__title">',
       '    <span class="en">' + title("en", ", ") + "</span>",
       '    <span class="zh">' + title("zh", " ") + "</span>",
@@ -186,14 +186,18 @@
 
   /* ---------- greeting, tagline, introduction ---------- */
   function intro(h, ed) {
-    var g = h.greeting || {}, wave = ' <span class="wave" aria-hidden="true">👋</span> ';
+    var g = h.greeting || {}, n = (h.profile || {}).name || {}, wave = ' <span class="wave" aria-hidden="true">👋</span> ';
     var greet = function (lang) {
       return (g[lang] || []).map(function (s, i) { return W(ed, "home.greeting." + lang + "." + i, text(s)); }).join(wave);
     };
     var out = [
-      '<h1 class="main-heading">',
+      '<p class="greeting">',
       '  <span class="en">' + greet("en") + "</span>",
       '  <span class="zh">' + greet("zh") + "</span>",
+      "</p>",
+      '<h1 class="main-heading">',
+      '  <span class="en">' + text(n.en) + ' <span class="main-heading__alt" lang="zh-CN">' + text(n.zh) + "</span></span>",
+      '  <span class="zh">' + text(n.zh) + ' <span class="main-heading__alt" lang="en">' + text(n.en) + "</span></span>",
       "</h1>",
       '<p class="tagline">',
       '  <span class="en"' + A(ed, "home.tagline.en", true) + ">" + inline(pick(h.tagline, "en", ed)) + "</span>",
@@ -266,8 +270,8 @@
   function media(p) {
     if (!p.image) return venueTile(p);
     var size = p.imageWidth && p.imageHeight ? ' width="' + p.imageWidth + '" height="' + p.imageHeight + '"' : "";
-    var src = attr(rebase(p.image));
-    return '<a class="pub-media" href="' + src + '" target="_blank" rel="noopener"><img src="' + src + '"' +
+    var src = attr(rebase(p.image)), shown = attr(rebase(p.thumb || p.image));
+    return '<a class="pub-media" href="' + src + '" target="_blank" rel="noopener"><img src="' + shown + '"' +
       size + ' loading="lazy" alt="' + attr(p.imageAlt || p.title) + '"></a>';
   }
 
@@ -299,7 +303,7 @@
       '  <span class="pub-list-badge' + (MUTED[p.type] ? " pub-list-badge--muted" : "") + '">' + text(p.venue) + "</span>",
       '  <span class="pub-list-title"' + A(ed, path + ".title") + ">" + text(p.title) + "</span><br>",
       '  <span class="pub-list-authors">' + W(ed, path + ".authors", authors(names)) + (/[.!?。]$/.test(names) ? "" : ".") +
-        (p.details ? " " + W(ed, path + ".details", inline(p.details), true) : "") + "</span>"
+        (p.details ? " " + W(ed, path + ".details", upright(inline(p.details)), true) : "") + "</span>"
     ].concat(
       p.note ? ['  <span class="pub-list-note">' + text(p.note) + "</span>"] : [],
       links ? ['  <span class="pub-list-links">' + links + "</span>"] : [],
@@ -343,7 +347,7 @@
     var f = h.footer || {}, m = /^(\d{4})-(\d{1,2})/.exec(f.updated || "") || [], year = m[1] || "", month = +m[2] || 0;
     var name = ((h.profile || {}).name || {}).en || "";
     var links = (f.links || []).map(function (l, i) { return "  " + link(l.url, bi(l, ed, "home.footer.links." + i), I(ed, "footer", i)); });
-    return ['<div class="page__footer-follow">', '  <span class="en">Follow:</span><span class="zh">联系：</span>']
+    return ['<div class="page__footer-follow">', '  <span class="en">Contact:</span><span class="zh">联系：</span>']
       .concat(links, ed ? ["  " + ADD(ed, "footer", "span")] : [], [
         "</div>",
         '<div class="page__footer-copyright">',
@@ -411,7 +415,7 @@
      With ed these carry data-yy* hooks like the homepage. */
   var LAB_HEADINGS = ["about", "research", "work", "news", "publications", "projects", "contact"];
   var LAB_REGIONS = ["lab-tagline", "lab-topics", "lab-latest", "lab-about", "lab-pi", "lab-acronym", "lab-research", "lab-work",
-    "lab-news", "lab-filters", "lab-publications", "lab-grants", "lab-contact-intro", "lab-contact", "lab-credits"]
+    "lab-news", "lab-filters", "lab-publications", "lab-grants", "lab-contact-intro", "lab-contact", "lab-credits", "lab-updated"]
     .concat(LAB_HEADINGS.map(function (k) { return "lab-h-" + k; }));
   var VENUES = {   // full names for the citations on project pages
     EMNLP: "Proceedings of the {y} Conference on Empirical Methods in Natural Language Processing",
@@ -495,7 +499,7 @@
   function piCard(h, l, ed) {
     var p = h.profile || {}, photo = p.photo || {}, n = p.name || {}, t = p.title || {}, pi = l.pi || {};
     return [
-      '<img class="pi__photo" src="' + attr(rebase(photo.src)) + '"' + (photo.width && photo.height ? ' width="' + photo.width + '" height="' + photo.height + '"' : "") +
+      '<img class="pi__photo" src="' + attr(rebase(photo.thumb || photo.src)) + '"' + (photo.width && photo.height ? ' width="' + photo.width + '" height="' + photo.height + '"' : "") +
         ' loading="lazy" alt="' + attr([n.en, n.zh].filter(Boolean).join(" ")) + '">',
       '<div class="pi__body">',
       '  <p class="pi__role"><span class="en">Principal Investigator</span><span class="zh">实验室负责人</span></p>',
@@ -652,6 +656,51 @@
 
   /* the page of one featured work: what it is in a sentence, the paper's own summary, three highlights,
      the method figure, a citation to copy, and the other featured works */
+  /* ---------- what Google Scholar and search engines read on a project page ---------- */
+  function fullTitle(p, name) {
+    if (!p.title) return name;
+    return p.title.indexOf(name) === 0 ? p.title : name + ": " + p.title;
+  }
+
+  function authorNames(list) {
+    return String(list || "").replace(/\.$/, "").split(",").map(function (a) { return a.replace(/[*†‡]/g, "").trim(); }).filter(Boolean);
+  }
+
+  /* a direct PDF link where the paper's page has a predictable one (ACL Anthology, arXiv) */
+  function pdfUrl(url) {
+    var m = /^https:\/\/aclanthology\.org\/([^\/]+)\/?$/.exec(url || "");
+    if (m) return "https://aclanthology.org/" + m[1] + ".pdf";
+    m = /^https:\/\/arxiv\.org\/abs\/([^\/?#]+)/.exec(url || "");
+    return m ? "https://arxiv.org/pdf/" + m[1] : "";
+  }
+
+  function doiOf(url) {
+    var m = /(?:doi\.org|dl\.acm\.org\/doi)\/(10\.[^?#\s]+)/.exec(url || "");
+    return m ? decodeURIComponent(m[1]) : "";
+  }
+
+  function scholarMeta(p, url, blurb) {
+    if (!p.title) return [];
+    var meta = function (k, v) { return v ? ['  <meta name="' + k + '" content="' + attr(v) + '">'] : []; };
+    var year = yearOf(p), venue = String(p.venue || "").replace(/\s*(?:19|20)\d\d$/, ""), full = VENUES[venue] ? VENUES[venue].replace("{y}", year) : "";
+    var pages = /(\d+)\((\d+)\):\s*(\d+)[–-](\d+)/.exec(p.details || ""), journal = String(p.details || "").split(",")[0];
+    var out = meta("citation_title", p.title);
+    authorNames(p.authors).forEach(function (a) { out = out.concat(meta("citation_author", a)); });
+    out = out.concat(meta("citation_publication_date", year));
+    if (p.type === "journal") out = out.concat(meta("citation_journal_title", journal));
+    else if (p.type === "conference") out = out.concat(meta("citation_conference_title", full || venue));
+    if (pages) out = out.concat(meta("citation_volume", pages[1]), meta("citation_issue", pages[2]), meta("citation_firstpage", pages[3]), meta("citation_lastpage", pages[4]));
+    out = out.concat(meta("citation_doi", doiOf(p.paper)), meta("citation_pdf_url", pdfUrl(p.paper)), meta("citation_abstract_html_url", url));
+    var ld = {
+      "@context": "https://schema.org", "@type": "ScholarlyArticle", headline: p.title, url: url,
+      author: authorNames(p.authors).map(function (a) { return { "@type": "Person", name: a }; }),
+      datePublished: year, isPartOf: { "@type": p.type === "journal" ? "Periodical" : "CreativeWork", name: p.type === "journal" ? journal : full || venue },
+      description: plain(pick(blurb, "en")), sameAs: [p.paper, p.code].filter(Boolean)
+    };
+    if (p.image) ld.image = "https://yifanyuan.com/" + p.image;
+    return out.concat(['  <script type="application/ld+json">' + JSON.stringify(ld).replace(/</g, "\\u003c") + "</script>"]);
+  }
+
   function projectPage(data, slug) {
     var l = data.lab || {}, x = projectOf(l, slug);
     if (!x) return "";
@@ -674,7 +723,7 @@
         "<head>",
         '  <meta charset="utf-8">',
         '  <meta name="viewport" content="width=device-width, initial-scale=1">',
-        "  <title>" + text(name) + " · MUSE Lab</title>",
+        "  <title>" + text(fullTitle(p, name)) + " · MUSE Lab</title>",
         "  <script>",
         "    /* the language before first paint, as on the lab page: ?lang= → saved choice → browser language */",
         "    (function () {",
@@ -693,7 +742,7 @@
         '  <meta property="og:title" content="' + attr(name + " · MUSE Lab") + '">',
         '  <meta property="og:description" content="' + attr(plain(pick(blurb, "en"))) + '">',
         '  <meta property="og:url" content="' + url + '">'
-      ].concat(p.image ? ['  <meta property="og:image" content="https://yifanyuan.com/' + attr(p.image) + '">'] : [], [
+      ].concat(scholarMeta(p, url, blurb), p.image ? ['  <meta property="og:image" content="https://yifanyuan.com/' + attr(p.image) + '">'] : [], [
         '  <meta name="theme-color" content="#fbf8f2">',
         '  <link rel="icon" type="image/png" href="../../../images/muse-favicon.png">',
         '  <link rel="preload" href="../../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>',
@@ -710,14 +759,14 @@
         '  <div class="washes" aria-hidden="true"><span class="wash w1"></span><span class="wash w2"></span><span class="wash w3"></span><span class="wash w4"></span></div>',
         "",
         '  <header class="bar is-scrolled">',
-        '    <a class="brand" href="../../"><img src="../../../images/muse-logo.png" width="480" height="435" alt=""><span>MUSE Lab</span></a>',
+        '    <a class="brand" href="../../"><img src="../../../images/muse-logo-192.webp" width="192" height="174" alt=""><span>MUSE Lab</span></a>',
         '    <div class="tools">',
         '      <a class="bar__back" href="../../#work">' + icon("prev") + '<span class="en">All featured work</span><span class="zh">全部代表作</span></a>',
         '      <div class="lang-switch" role="group" aria-label="Language / 语言">',
         '        <button type="button" data-set-lang="en" lang="en">EN</button>',
         '        <button type="button" data-set-lang="zh" lang="zh-CN">中文</button>',
         "      </div>",
-        '      <a class="corner-logo" href="../../"><img src="../../../images/muse-logo.png" width="480" height="435" alt="MUSE Lab"></a>',
+        '      <a class="corner-logo" href="../../"><img src="../../../images/muse-logo-192.webp" width="192" height="174" alt="MUSE Lab"></a>',
         "    </div>",
         "  </header>",
         "",
@@ -741,6 +790,31 @@
         out.push("", '    <section class="project__section">', heading("Highlights", "要点"), '      <ol class="project__points">');
         x.points.forEach(function (pt) { out.push("        <li>" + bi(pt, false, "", true) + "</li>"); });
         out.push("      </ol>", "    </section>");
+      }
+      /* a before/after slider with real results from the paper (lab.json project "compare") */
+      var cmp = x.compare || {}, items = cmp.items || [];
+      if (items.length) {
+        var it0 = items[0], sz = it0.size ? ' width="' + it0.size + '" height="' + it0.size + '"' : "";
+        out.push("", '    <section class="project__section">', heading("See the difference", "效果对比"),
+          '      <div class="compare" data-compare>',
+          '        <figure class="compare__stage" style="--k: 0.5">',
+          '          <img class="compare__before" src="' + attr(rebase(it0.before)) + '"' + sz + ' alt="' + attr(plain(pick(cmp.before, "en"))) + '">',
+          '          <img class="compare__after" src="' + attr(rebase(it0.after)) + '"' + sz + ' alt="' + attr(plain(pick(cmp.after, "en"))) + '">',
+          '          <span class="compare__tag compare__tag--before">' + bi(cmp.before) + '</span><span class="compare__tag compare__tag--after">' + bi(cmp.after) + "</span>",
+          '          <input class="compare__range" type="range" min="0" max="1" step="0.001" value="0.5" aria-label="' +
+            attr(plain(pick(cmp.before, "en")) + " (left) / " + plain(pick(cmp.after, "en")) + " (right)") + '">',
+          "        </figure>",
+          '        <div class="compare__side">',
+          '          <p class="compare__label"><span class="en">Reference image</span><span class="zh">参考图</span></p>',
+          '          <img class="compare__ref" src="' + attr(rebase(it0.ref)) + '"' + sz + ' alt="Reference image">',
+          '          <div class="compare__picks" role="group" aria-label="Examples / 例子">' + items.map(function (it, i) {
+            return '<button type="button" class="compare__pick' + (i ? "" : " is-on") + '" aria-pressed="' + (i ? "false" : "true") + '" data-before="' +
+              attr(rebase(it.before)) + '" data-after="' + attr(rebase(it.after)) + '" data-ref="' + attr(rebase(it.ref)) + '">' + bi(it.label) + "</button>";
+          }).join("") + "</div>",
+          '          <p class="compare__note">' + bi(cmp.note) + "</p>",
+          "        </div>",
+          "      </div>",
+          "    </section>");
       }
       if (p.image) {
         out.push("", '    <section class="project__section project__section--wide">', heading("Method", "方法"),
@@ -784,6 +858,23 @@
         "          });",
         "        });",
         "      }",
+        "      /* the before/after slider: drag to compare, the buttons switch the example */",
+        '      [].forEach.call(document.querySelectorAll("[data-compare]"), function (c) {',
+        '        var stage = c.querySelector(".compare__stage"), range = c.querySelector(".compare__range");',
+        '        var before = c.querySelector(".compare__before"), after = c.querySelector(".compare__after"), ref = c.querySelector(".compare__ref");',
+        '        range.addEventListener("input", function () { stage.style.setProperty("--k", range.value); });',
+        '        [].forEach.call(c.querySelectorAll(".compare__pick"), function (b) {',
+        '          b.addEventListener("click", function () {',
+        '            before.src = b.getAttribute("data-before");',
+        '            after.src = b.getAttribute("data-after");',
+        '            if (ref) ref.src = b.getAttribute("data-ref");',
+        '            [].forEach.call(c.querySelectorAll(".compare__pick"), function (o) {',
+        '              o.classList.toggle("is-on", o === b);',
+        '              o.setAttribute("aria-pressed", o === b ? "true" : "false");',
+        "            });",
+        "          });",
+        "        });",
+        "      });",
         "    })();",
         "  </script>");
       out.push.apply(out, STATCOUNTER);
@@ -801,18 +892,36 @@
     });
   }
 
+  /* a paper's research direction on the lab page (data/lab.json "directions"): its own "direction",
+     else the one its homepage theme belongs to */
+  var DIRECTION_OF_THEME = { visual: "visual", trust: "trust", affect: "emotion" };
+  function directionOf(p) { return p.direction || DIRECTION_OF_THEME[p.theme] || ""; }
+
+  /* the publication filters: one chip per direction that has papers (labels in lab.json "themeShort") */
   function filters(h, pubs, l) {
     var short = l.themeShort || {};
     var chips = ['<button type="button" class="chip is-active" data-filter="all" aria-pressed="true"><span class="en">All</span><span class="zh">全部</span>' +
       '<span class="chip__n">' + pubs.length + "</span></button>"];
-    (h.themes || []).forEach(function (t) {
-      var n = pubs.filter(function (p) { return p.theme === t.id; }).length;
+    (l.directions || []).forEach(function (d) {
+      var n = pubs.filter(function (p) { return directionOf(p) === d.id; }).length;
       if (n) {
-        chips.push('<button type="button" class="chip chip--' + attr(t.id) + '" data-filter="' + attr(t.id) + '" aria-pressed="false">' +
-          '<span class="chip__seal" aria-hidden="true">' + text(t.seal) + "</span>" + bi(short[t.id] || t.title) + '<span class="chip__n">' + n + "</span></button>");
+        chips.push('<button type="button" class="chip chip--' + attr(d.id) + '" data-filter="' + attr(d.id) + '" aria-pressed="false">' +
+          '<span class="chip__seal" aria-hidden="true">' + text(d.seal) + "</span>" + bi(short[d.id] || d.title) + '<span class="chip__n">' + n + "</span></button>");
       }
     });
     return chips.join("\n");
+  }
+
+  /* Chinese inside an italic line (a journal's Chinese name) stays upright: no slanted Chinese */
+  function upright(html) {
+    return String(html).replace(/[\u3000-\u303f\u3400-\u9fff\uff00-\uffef]+/g, '<span class="cjk">$&</span>');
+  }
+
+  /* "last updated" in the lab page's footer, from the homepage's date (data/home.json footer.updated) */
+  function labUpdated(h) {
+    var m = /^(\d{4})-(\d{1,2})/.exec(((h.footer || {}).updated) || "");
+    if (!m) return "";
+    return ' · <span class="en">Last updated ' + MONTHS[+m[2] - 1] + " " + m[1] + '</span><span class="zh">最后更新：' + m[1] + " 年 " + (+m[2]) + " 月</span>";
   }
 
   function yearOf(p) {
@@ -824,20 +933,20 @@
     var names = String(p.authors || "").trim(), links = linkList(p);
     var extra = (p.note ? '<span class="pitem__note">' + text(p.note) + "</span>" : "") + (links ? '<span class="pitem__links">' + links + "</span>" : "");
     return [
-      '<li class="pitem reveal" id="p-' + attr(p.id) + '" data-theme="' + attr(p.theme) + '">',
+      '<li class="pitem reveal" id="p-' + attr(p.id) + '" data-theme="' + attr(directionOf(p)) + '">',
       '  <span class="pitem__venue' + (MUTED[p.type] ? " pitem__venue--muted" : "") + '">' + text(p.venue) + "</span>",
       '  <div class="pitem__body">',
       '    <span class="pitem__title">' + text(p.title) + "</span>",
-      '    <span class="pitem__authors">' + authors(names) + (/[.!?。]$/.test(names) ? "" : ".") + (p.details ? " " + inline(p.details) : "") + "</span>"
+      '    <span class="pitem__authors">' + authors(names) + (/[.!?。]$/.test(names) ? "" : ".") + (p.details ? " " + upright(inline(p.details)) : "") + "</span>"
     ].concat(extra ? ['    <span class="pitem__extra">' + extra + "</span>"] : [], ["  </div>"],
-      seals[p.theme] ? ['  <span class="pitem__seal pitem__seal--' + attr(p.theme) + '" aria-hidden="true">' + text(seals[p.theme]) + "</span>"] : [],
+      seals[directionOf(p)] ? ['  <span class="pitem__seal pitem__seal--' + attr(directionOf(p)) + '" aria-hidden="true">' + text(seals[directionOf(p)]) + "</span>"] : [],
       ["</li>"]).join("\n");
   }
 
   /* every paper, grouped by year, newest year first */
-  function labPublications(h, pubs) {
+  function labPublications(h, pubs, l) {
     var seals = {}, years = [], groups = {};
-    (h.themes || []).forEach(function (t) { seals[t.id] = t.seal; });
+    ((l || {}).directions || []).forEach(function (d) { seals[d.id] = d.seal; });
     pubs.forEach(function (p) {
       var y = yearOf(p) || "—";
       if (!groups[y]) { groups[y] = []; years.push(y); }
@@ -900,11 +1009,12 @@
       "lab-work": (l.projects || []).map(function (x, i) { return pane(x, i, pubs, ed); }).concat(ed ? [ADD(ed, "projects", "div")] : []).join("\n"),
       "lab-news": (ed ? [ADD(ed, "stories", "div")] : []).concat((l.stories || []).map(function (s, i) { return story(s, i, l, ed); })).join("\n"),
       "lab-filters": filters(h, pubs, l),
-      "lab-publications": (ed ? sharedNote(ed, "论文") + "\n" : "") + labPublications(h, pubs),
+      "lab-publications": (ed ? sharedNote(ed, "论文") + "\n" : "") + labPublications(h, pubs, l),
       "lab-grants": labGrants(h, ed),
       "lab-contact-intro": bi(l.contactIntro, ed, "lab.contactIntro", true),
       "lab-contact": labContact(l, ed),
-      "lab-credits": credits(l)
+      "lab-credits": credits(l),
+      "lab-updated": labUpdated(h)
     };
     LAB_HEADINGS.forEach(function (k) { parts["lab-h-" + k] = labHeading(l, k, ed); });
     return parts;

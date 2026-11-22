@@ -1950,3 +1950,92 @@ main {
   .ticker__view { overflow-y: auto; }   /* no auto-scrolling: read on by hand */
   * { transition: none !important; }
 }
+
+/* ==========================================================================
+   2026-11-22 refinements (网站修改建议-2026-11-22.md)
+   ========================================================================== */
+
+/* papers are filed under the lab's five research directions */
+.chip--understand, .pitem__seal--understand { --tc-seal: #8a7fc4; }
+.chip--emotion, .pitem__seal--emotion { --tc-seal: #bd8492; }
+.chip--embodied, .pitem__seal--embodied { --tc-seal: #d29a5c; }
+
+/* no slanted Chinese inside an italic author line */
+.cjk { font-style: normal; }
+
+/* the year labels a little darker (3:1); [Paper] [Code] easier to tap, same look */
+.year__label { color: rgba(80, 102, 149, 0.75); }
+.pitem__links a { margin: 0 4px 0 -4px; padding: 8px 4px; }
+
+/* project pages: a before/after slider with real results from the paper */
+.compare { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 30px; align-items: start; }
+.compare__stage {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  aspect-ratio: 1;
+  border-radius: 16px;
+  background: #e9ecf2;
+  box-shadow: var(--shadow);
+}
+.compare__stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.compare__after { clip-path: inset(0 0 0 calc(var(--k) * 100%)); }
+.compare__stage::after {   /* the dividing line */
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--k) * 100%);
+  width: 2px;
+  translate: -1px 0;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(20, 41, 74, 0.18);
+  pointer-events: none;
+}
+.compare__stage::before {   /* its round handle */
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: calc(var(--k) * 100%);
+  width: 34px;
+  height: 34px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233b4c72' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 7l-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E") 50% 50% / 18px no-repeat;
+  box-shadow: 0 4px 12px rgba(20, 41, 74, 0.2);
+  pointer-events: none;
+}
+.compare__range { position: absolute; z-index: 2; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+.compare__stage:focus-within { outline: 2px solid var(--accent); outline-offset: 3px; }
+.compare__tag {
+  position: absolute;
+  z-index: 1;
+  bottom: 10px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--heading);
+  pointer-events: none;
+}
+.compare__tag--before { left: 10px; }
+.compare__tag--after { right: 10px; }
+.compare__label { margin: 0 0 8px; font-size: 13px; color: var(--muted); }
+.compare__ref { display: block; width: 132px; height: 132px; border-radius: 12px; object-fit: cover; box-shadow: var(--shadow); }
+.compare__picks { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; }
+.compare__pick {
+  padding: 6px 14px;
+  border: 1px solid var(--accent-border);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.75);
+  font: 600 13px/1.4 var(--font);
+  color: var(--text);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.compare__pick:hover { border-color: var(--accent); }
+.compare__pick.is-on { border-color: var(--accent); background: var(--accent); color: #fff; }
+.compare__note { margin: 16px 0 0; font-size: 14px; line-height: 1.65; color: var(--muted); }
+@media (max-width: 700px) { .compare { grid-template-columns: minmax(0, 1fr); gap: 18px; } }

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Semantic Discrepancy · MUSE Lab</title>
+  <title>Semantic Discrepancy: Dissecting and Mitigating Semantic Discrepancy in Stable Diffusion for Image-to-Image Translation · MUSE Lab</title>
   <script>
     /* the language before first paint, as on the lab page: ?lang= → saved choice → browser language */
     (function () {
@@ -22,6 +22,23 @@
   <meta property="og:title" content="Semantic Discrepancy · MUSE Lab">
   <meta property="og:description" content="Turning a photo into a painting, diffusion models invent things that were never there. One inversion step fixes it.">
   <meta property="og:url" content="https://yifanyuan.com/lab/projects/semantic-discrepancy/">
+  <meta name="citation_title" content="Dissecting and Mitigating Semantic Discrepancy in Stable Diffusion for Image-to-Image Translation">
+  <meta name="citation_author" content="Yifan Yuan">
+  <meta name="citation_author" content="Guanqun Yang">
+  <meta name="citation_author" content="James Z. Wang">
+  <meta name="citation_author" content="Hui Zhang">
+  <meta name="citation_author" content="Hongming Shan">
+  <meta name="citation_author" content="Feiyue Wang">
+  <meta name="citation_author" content="Junping Zhang">
+  <meta name="citation_publication_date" content="2025">
+  <meta name="citation_journal_title" content="IEEE/CAA Journal of Automatica Sinica">
+  <meta name="citation_volume" content="12">
+  <meta name="citation_issue" content="4">
+  <meta name="citation_firstpage" content="705">
+  <meta name="citation_lastpage" content="718">
+  <meta name="citation_doi" content="10.1109/JAS.2024.124800">
+  <meta name="citation_abstract_html_url" content="https://yifanyuan.com/lab/projects/semantic-discrepancy/">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ScholarlyArticle","headline":"Dissecting and Mitigating Semantic Discrepancy in Stable Diffusion for Image-to-Image Translation","url":"https://yifanyuan.com/lab/projects/semantic-discrepancy/","author":[{"@type":"Person","name":"Yifan Yuan"},{"@type":"Person","name":"Guanqun Yang"},{"@type":"Person","name":"James Z. Wang"},{"@type":"Person","name":"Hui Zhang"},{"@type":"Person","name":"Hongming Shan"},{"@type":"Person","name":"Feiyue Wang"},{"@type":"Person","name":"Junping Zhang"}],"datePublished":"2025","isPartOf":{"@type":"Periodical","name":"IEEE/CAA Journal of Automatica Sinica"},"description":"Turning a photo into a painting, diffusion models invent things that were never there. One inversion step fixes it.","sameAs":["https://doi.org/10.1109/JAS.2024.124800","https://github.com/Sherlockyyf/Semantic_Discrepancy"],"image":"https://yifanyuan.com/images/papers/semantic-discrepancy.jpg"}</script>
   <meta property="og:image" content="https://yifanyuan.com/images/papers/semantic-discrepancy.jpg">
   <meta name="theme-color" content="#fbf8f2">
   <link rel="icon" type="image/png" href="../../../images/muse-favicon.png">
@@ -43,14 +60,14 @@
   <div class="washes" aria-hidden="true"><span class="wash w1"></span><span class="wash w2"></span><span class="wash w3"></span><span class="wash w4"></span></div>
 
   <header class="bar is-scrolled">
-    <a class="brand" href="../../"><img src="../../../images/muse-logo.png" width="480" height="435" alt=""><span>MUSE Lab</span></a>
+    <a class="brand" href="../../"><img src="../../../images/muse-logo-192.webp" width="192" height="174" alt=""><span>MUSE Lab</span></a>
     <div class="tools">
       <a class="bar__back" href="../../#work"><svg class="icon" aria-hidden="true"><use href="#i-prev"/></svg><span class="en">All featured work</span><span class="zh">全部代表作</span></a>
       <div class="lang-switch" role="group" aria-label="Language / 语言">
         <button type="button" data-set-lang="en" lang="en">EN</button>
         <button type="button" data-set-lang="zh" lang="zh-CN">中文</button>
       </div>
-      <a class="corner-logo" href="../../"><img src="../../../images/muse-logo.png" width="480" height="435" alt="MUSE Lab"></a>
+      <a class="corner-logo" href="../../"><img src="../../../images/muse-logo-192.webp" width="192" height="174" alt="MUSE Lab"></a>
     </div>
   </header>
 
@@ -81,6 +98,24 @@
         <li><span class="en">Training-free and plug-and-play: one DDIM inversion step of the reference image supplies the right features and correlations.</span><span class="zh">免训练、即插即用：对参考图做一步 DDIM 反演，就能得到正确的特征和关联。</span></li>
         <li><span class="en">Higher fidelity on COCO, ImageNet and ImageNet-R, and 11.2× faster than PnP and similar methods.</span><span class="zh">在 COCO、ImageNet 和 ImageNet-R 上保真度更高，比 PnP 等方法快 11.2 倍。</span></li>
       </ol>
+    </section>
+
+    <section class="project__section">
+      <h2 class="project__h"><span class="en">See the difference</span><span class="zh">效果对比</span></h2>
+      <div class="compare" data-compare>
+        <figure class="compare__stage" style="--k: 0.5">
+          <img class="compare__before" src="../../../images/papers/semantic-discrepancy/duck-sdedit.webp" width="320" height="320" alt="SDEdit (strength 0.7)">
+          <img class="compare__after" src="../../../images/papers/semantic-discrepancy/duck-ours.webp" width="320" height="320" alt="Ours">
+          <span class="compare__tag compare__tag--before"><span class="en">SDEdit (strength 0.7)</span><span class="zh">SDEdit（强度 0.7）</span></span><span class="compare__tag compare__tag--after"><span class="en">Ours</span><span class="zh">本文方法</span></span>
+          <input class="compare__range" type="range" min="0" max="1" step="0.001" value="0.5" aria-label="SDEdit (strength 0.7) (left) / Ours (right)">
+        </figure>
+        <div class="compare__side">
+          <p class="compare__label"><span class="en">Reference image</span><span class="zh">参考图</span></p>
+          <img class="compare__ref" src="../../../images/papers/semantic-discrepancy/duck-ref.webp" width="320" height="320" alt="Reference image">
+          <div class="compare__picks" role="group" aria-label="Examples / 例子"><button type="button" class="compare__pick is-on" aria-pressed="true" data-before="../../../images/papers/semantic-discrepancy/duck-sdedit.webp" data-after="../../../images/papers/semantic-discrepancy/duck-ours.webp" data-ref="../../../images/papers/semantic-discrepancy/duck-ref.webp"><span class="en">CG style</span><span class="zh">CG 风格</span></button><button type="button" class="compare__pick" aria-pressed="false" data-before="../../../images/papers/semantic-discrepancy/smile-sdedit.webp" data-after="../../../images/papers/semantic-discrepancy/smile-ours.webp" data-ref="../../../images/papers/semantic-discrepancy/smile-ref.webp"><span class="en">Papercut style</span><span class="zh">剪纸风格</span></button><button type="button" class="compare__pick" aria-pressed="false" data-before="../../../images/papers/semantic-discrepancy/lemon-sdedit.webp" data-after="../../../images/papers/semantic-discrepancy/lemon-ours.webp" data-ref="../../../images/papers/semantic-discrepancy/lemon-ref.webp"><span class="en">Realistic style</span><span class="zh">写实风格</span></button></div>
+          <p class="compare__note"><span class="en">Examples from Fig. 9 of the paper: both sides start from the same reference image and prompt. Drag the line to compare.</span><span class="zh">例子来自论文图 9：两边用的是同一张参考图、同一句提示词。左右拖动中间的线来对比。</span></p>
+        </div>
+      </div>
     </section>
 
     <section class="project__section project__section--wide">
@@ -140,6 +175,23 @@
           });
         });
       }
+      /* the before/after slider: drag to compare, the buttons switch the example */
+      [].forEach.call(document.querySelectorAll("[data-compare]"), function (c) {
+        var stage = c.querySelector(".compare__stage"), range = c.querySelector(".compare__range");
+        var before = c.querySelector(".compare__before"), after = c.querySelector(".compare__after"), ref = c.querySelector(".compare__ref");
+        range.addEventListener("input", function () { stage.style.setProperty("--k", range.value); });
+        [].forEach.call(c.querySelectorAll(".compare__pick"), function (b) {
+          b.addEventListener("click", function () {
+            before.src = b.getAttribute("data-before");
+            after.src = b.getAttribute("data-after");
+            if (ref) ref.src = b.getAttribute("data-ref");
+            [].forEach.call(c.querySelectorAll(".compare__pick"), function (o) {
+              o.classList.toggle("is-on", o === b);
+              o.setAttribute("aria-pressed", o === b ? "true" : "false");
+            });
+          });
+        });
+      });
     })();
   </script>
   <!-- Statcounter (project 13365820): visits, visitor IPs and a visitor map at statcounter.com -->
