@@ -1727,9 +1727,11 @@ img {
 /* a light grey-blue page instead of pure white */
 body { background: #f7f8fb; }
 
-/* the name is the page's main heading; the greeting is a small line above it; the tagline sits under it, larger */
+/* the name is the page's main heading; the greeting is a small line above it; the tagline sits under it, larger.
+   All three are centred on the same line down the middle of the column: the greeting and the tagline are
+   narrower blocks (see the 38em rule below), so they keep auto side margins */
 .page__content .greeting {
-  margin: 0 0 0.3em;
+  margin: 0 auto 0.3em;
   text-align: center;
   font-size: 15px;
   color: var(--text-muted);
@@ -1753,7 +1755,7 @@ body { background: #f7f8fb; }
   color: var(--text-muted);
 }
 
-.page__content .tagline { margin-bottom: 1.3em; font-size: 19px; }
+.page__content .tagline { margin: 0 auto 1.3em; font-size: 19px; }
 
 /* shorter lines: the introduction about 38 characters wide, the paper summaries about 37 */
 .page__content > p {

@@ -239,6 +239,27 @@
   "grants": [
     {
       "role": {
+        "en": "Sub-project PI, Shenzhen University",
+        "zh": "深圳大学子课题负责人"
+      },
+      "level": "",
+      "title": {
+        "en": "Multimodal Intelligent Perception and Skill-Enhanced Learning Mechanisms for Robots in Home Environments",
+        "zh": "面向家庭环境的机器人多模态智能感知与技能增强学习机制研究"
+      },
+      "funder": {
+        "en": "National Natural Science Foundation of China, Shenzhen Robotics Joint Fund, Major Project (2026)",
+        "zh": "2026年度国家自然科学基金深圳机器人联合基金重大专项"
+      },
+      "period": "2027.01 – 2030.12",
+      "brief": {
+        "en": "Studies how robots in the home can combine several kinds of sensing to understand their surroundings, and keep improving their skills through learning.",
+        "zh": "研究机器人如何在家庭环境中综合多种感知信息看懂周围环境，并通过学习不断增强自身技能。"
+      },
+      "lab": true
+    },
+    {
+      "role": {
         "en": "PI",
         "zh": "主持"
       },
