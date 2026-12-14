@@ -2041,50 +2041,65 @@ main {
 @media (max-width: 700px) { .compare { grid-template-columns: minmax(0, 1fr); gap: 18px; } }
 
 /* ==========================================================================
-   2026-12-14: research grants as one list. Each row is stamped on the left with the
-   seal of its research direction (home.json grant "direction"), named under it
+   2026-12-14: research grants as one list. Each row is stamped in a left column with the
+   seal of its research direction (home.json grant "direction"), as small as the papers'
+   seals and level with the brief, the middle line of title, brief and funder; the
+   direction's name hangs under the seal
    ========================================================================== */
 .grants { display: block; }
 
 .grant {
   display: grid;
-  grid-template-columns: 104px minmax(0, 1fr);   /* as wide as the papers' year column */
+  grid-template-columns: 104px minmax(0, 1fr);
+  grid-template-areas: ". meta" ". title" "dir brief" ". funder";
   column-gap: 36px;
   align-items: start;
 }
 
-.grant__body { grid-column: 2; min-width: 0; }
-.grant__brief { max-width: 46em; }
+/* the row's own children only (">"): the rehearsal-hall prototype loads this file too, with its grant parts inside a summary */
+.grant > .grant__meta { grid-area: meta; min-width: 0; }
+.grant > .grant__title { grid-area: title; min-width: 0; }
+.grant > .grant__brief { grid-area: brief; min-width: 0; max-width: 46em; }   /* one language shows at a time */
+.grant > .grant__funder { grid-area: funder; min-width: 0; }
 
-.grant__dir {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 9px;
-  margin: 2px 0 0;
-  text-align: center;
+/* a line of no height through the middle of the brief (past its 8px top margin), whatever
+   its number of lines; the seal is centred on it and the name hangs below */
+.grant > .grant__dir {
+  grid-area: dir;
+  align-self: center;
+  position: relative;
+  height: 0;
+  margin: 8px 0 0;
 }
 
-.grant__seal {
-  width: 50px;
-  height: 50px;
-  border-radius: 11px;
-  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.34), 0 8px 16px -10px rgba(36, 52, 88, 0.5);
-  font-size: 30px;
+.grant > .grant__dir .grant__seal {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  margin-left: -14px;
+  width: 28px;
+  height: 28px;
+  font-size: 18px;
+  opacity: 0.85;
   transform: rotate(-6deg);
-  transition: transform 0.35s var(--ease-out);
 }
 
-.grant__dirname { font-size: 12px; font-weight: 600; line-height: 1.35; color: var(--muted); }
-
-@media (hover: hover) and (pointer: fine) {
-  .grant:hover .grant__seal { transform: rotate(0deg); }
+.grant > .grant__dir .grant__dirname {
+  position: absolute;
+  top: 21px;
+  left: 0;
+  right: 0;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+  color: var(--muted);
 }
 
 /* phones: the seal and its name make a small line above the role */
 @media (max-width: 700px) {
   .grant { display: block; }
-  .grant__dir { flex-direction: row; gap: 10px; margin: 0 0 12px; text-align: left; }
-  .grant__seal { width: 36px; height: 36px; border-radius: 9px; font-size: 22px; }
-  .grant__dirname { font-size: 13px; }
+  .grant > .grant__dir { display: flex; align-items: center; gap: 8px; height: auto; margin: 0 0 10px; }
+  .grant > .grant__dir .grant__seal, .grant > .grant__dir .grant__dirname { position: static; margin: 0; }
+  .grant > .grant__dir .grant__dirname { font-size: 13px; text-align: left; }
 }

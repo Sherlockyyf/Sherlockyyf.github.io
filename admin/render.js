@@ -959,10 +959,11 @@
     }).join("\n");
   }
 
-  /* the PI's research and industry projects (data/home.json "grants", edited on the homepage), one per row.
-     A row is stamped on the left with the seal of its research direction ("direction": the id of one of
-     lab.json "directions", named by "themeShort"; none, no seal), then gives the role, the period, the title,
-     a sentence on what it is about ("brief") and the funder; lab: false keeps one off the lab page */
+  /* the PI's research and industry projects (data/home.json "grants", edited on the homepage), one per row:
+     the role, the period, the title, a sentence on what it is about ("brief") and the funder. A row is
+     stamped with the seal of its research direction ("direction": the id of one of lab.json "directions",
+     named by "themeShort"; none, no seal), which lab.css sets in a left column level with the brief;
+     lab: false keeps one off the lab page */
   function labGrants(h, l, ed) {
     var dirs = {}, short = l.themeShort || {};
     (l.directions || []).forEach(function (d) { dirs[d.id] = d; });
@@ -972,12 +973,11 @@
         lines.push('  <p class="grant__dir grant__dir--' + attr(d.id) + '"><span class="grant__seal" aria-hidden="true">' + text(d.seal) + "</span>" +
           '<span class="grant__dirname">' + bi(short[d.id] || d.title || {}) + "</span></p>");
       }
-      lines.push('  <div class="grant__body">',
-        '    <p class="grant__meta">' + (role.en || role.zh ? '<span class="grant__role' + (g.level ? " grant__role--" + attr(g.level) : "") + '">' + bi(role) + "</span>" : "") +
+      lines.push('  <p class="grant__meta">' + (role.en || role.zh ? '<span class="grant__role' + (g.level ? " grant__role--" + attr(g.level) : "") + '">' + bi(role) + "</span>" : "") +
           (g.period ? '<span class="grant__period">' + text(g.period) + "</span>" : "") + "</p>",
-        '    <h3 class="grant__title">' + bi(g.title) + "</h3>");
-      if (brief.en || brief.zh) lines = lines.concat(indent(biBlock("p", "grant__brief", brief), "    "));
-      lines.push('    <p class="grant__funder">' + bi(g.funder) + "</p>", "  </div>", "</article>");
+        '  <h3 class="grant__title">' + bi(g.title) + "</h3>");
+      if (brief.en || brief.zh) lines = lines.concat(indent(biBlock("p", "grant__brief", brief), "  "));
+      lines.push('  <p class="grant__funder">' + bi(g.funder) + "</p>", "</article>");
       return lines.join("\n");
     });
     return items.concat(ed ? [sharedNote(ed, "科研项目")] : []).join("\n");
