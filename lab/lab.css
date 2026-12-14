@@ -1262,7 +1262,7 @@ main {
 .chip:hover { background: #fff; box-shadow: var(--shadow); }
 .chip.is-active { border-color: var(--accent); background: var(--accent); color: #fff; }
 
-.chip__seal, .pitem__seal {
+.chip__seal, .pitem__seal, .grant__seal {
   display: grid;
   place-items: center;
   border-radius: 7px;
@@ -1288,8 +1288,8 @@ main {
 
 .chip.is-active .chip__n { background: rgba(255, 255, 255, 0.22); color: #fff; }
 
-.chip--visual, .pitem__seal--visual { --tc-seal: #6d97a8; }
-.chip--trust, .pitem__seal--trust { --tc-seal: #7b9d7c; }
+.chip--visual, .pitem__seal--visual, .grant__dir--visual { --tc-seal: #6d97a8; }
+.chip--trust, .pitem__seal--trust, .grant__dir--trust { --tc-seal: #7b9d7c; }
 .chip--affect, .pitem__seal--affect { --tc-seal: #bd8492; }
 
 /* the full list, one block per year */
@@ -1956,9 +1956,9 @@ main {
    ========================================================================== */
 
 /* papers are filed under the lab's five research directions */
-.chip--understand, .pitem__seal--understand { --tc-seal: #8a7fc4; }
-.chip--emotion, .pitem__seal--emotion { --tc-seal: #bd8492; }
-.chip--embodied, .pitem__seal--embodied { --tc-seal: #d29a5c; }
+.chip--understand, .pitem__seal--understand, .grant__dir--understand { --tc-seal: #8a7fc4; }
+.chip--emotion, .pitem__seal--emotion, .grant__dir--emotion { --tc-seal: #bd8492; }
+.chip--embodied, .pitem__seal--embodied, .grant__dir--embodied { --tc-seal: #d29a5c; }
 
 /* no slanted Chinese inside an italic author line */
 .cjk { font-style: normal; }
@@ -2039,3 +2039,52 @@ main {
 .compare__pick.is-on { border-color: var(--accent); background: var(--accent); color: #fff; }
 .compare__note { margin: 16px 0 0; font-size: 14px; line-height: 1.65; color: var(--muted); }
 @media (max-width: 700px) { .compare { grid-template-columns: minmax(0, 1fr); gap: 18px; } }
+
+/* ==========================================================================
+   2026-12-14: research grants as one list. Each row is stamped on the left with the
+   seal of its research direction (home.json grant "direction"), named under it
+   ========================================================================== */
+.grants { display: block; }
+
+.grant {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);   /* as wide as the papers' year column */
+  column-gap: 36px;
+  align-items: start;
+}
+
+.grant__body { grid-column: 2; min-width: 0; }
+.grant__brief { max-width: 46em; }
+
+.grant__dir {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  margin: 2px 0 0;
+  text-align: center;
+}
+
+.grant__seal {
+  width: 50px;
+  height: 50px;
+  border-radius: 11px;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.34), 0 8px 16px -10px rgba(36, 52, 88, 0.5);
+  font-size: 30px;
+  transform: rotate(-6deg);
+  transition: transform 0.35s var(--ease-out);
+}
+
+.grant__dirname { font-size: 12px; font-weight: 600; line-height: 1.35; color: var(--muted); }
+
+@media (hover: hover) and (pointer: fine) {
+  .grant:hover .grant__seal { transform: rotate(0deg); }
+}
+
+/* phones: the seal and its name make a small line above the role */
+@media (max-width: 700px) {
+  .grant { display: block; }
+  .grant__dir { flex-direction: row; gap: 10px; margin: 0 0 12px; text-align: left; }
+  .grant__seal { width: 36px; height: 36px; border-radius: 9px; font-size: 22px; }
+  .grant__dirname { font-size: 13px; }
+}

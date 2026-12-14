@@ -15,6 +15,10 @@
     ["paper", "论文"], ["globe", "网站"], ["link", "其他链接"]];
   var TONES = [["blue", "雾蓝"], ["green", "灰绿"], ["pink", "浅粉"], ["lavender", "淡紫"], ["steel", "钢灰"],
     ["sand", "沙橙"], ["mint", "薄荷绿"], ["peach", "杏色"]];
+  /* the lab's research directions (ids in data/lab.json "directions"), for the seal a grant gets on the lab page.
+     Grants are edited on the homepage, which does not load lab.json, so the list is kept here */
+  var GRANT_DIRECTIONS = [["", "不盖印章"], ["visual", "绘 · 视觉生成"], ["understand", "懂 · 多模态理解"],
+    ["trust", "信 · 可信大模型"], ["emotion", "情 · 情感智能"], ["embodied", "机 · 具身智能"]];
   var VISUAL_WIDTH = 720, STORY_WIDTH = 600;
   var LAB_FIXED = { "lab-filters": true, "lab-credits": true };  // shared parts lab.js wires up once: never redrawn
   var NEWS_ICONS = [["🎉🎉", "论文录用"], ["📄", "新论文 / 预印本"], ["🏆", "获奖"], ["🎤", "报告 / 讲座"],
@@ -346,7 +350,7 @@
       name: "科研项目", add: "添加项目", at: "start", move: true, remove: true,
       list: function () { return data.home.grants; },
       blank: function () {
-        return { role: { en: "Participant", zh: "参与" }, level: "muted", title: { en: "", zh: "" }, funder: { en: "", zh: "" }, period: "",
+        return { role: { en: "Participant", zh: "参与" }, level: "muted", direction: "", title: { en: "", zh: "" }, funder: { en: "", zh: "" }, period: "",
           brief: { en: "", zh: "" }, lab: true };
       },
       fields: [
@@ -355,6 +359,7 @@
         { k: "period", label: "起止时间", placeholder: "2025.08 – 2028.08", half: true },
         { k: "level", t: "select", label: "标签颜色", half: true, options: [["solid", "深色（主持）"], ["", "浅色（负责）"], ["muted", "灰色（参与）"]] },
         { k: "role", bi: true, label: "我的角色" },
+        { k: "direction", t: "select", label: "研究方向印章", optional: "盖在实验室网站“科研项目”这一条的左边", options: GRANT_DIRECTIONS },
         { k: "brief", bi: true, label: "一句话介绍", optional: "显示在实验室网站的“科研项目”里：这个项目在做什么" },
         { k: "lab", t: "switch", label: "也显示在实验室网站上" }
       ],

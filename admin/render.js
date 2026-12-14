@@ -959,18 +959,26 @@
     }).join("\n");
   }
 
-  /* the PI's research and industry projects (data/home.json "grants", edited on the homepage), each with
-     a sentence on what it is about ("brief"); lab: false keeps one off the lab page */
-  function labGrants(h, ed) {
+  /* the PI's research and industry projects (data/home.json "grants", edited on the homepage), one per row.
+     A row is stamped on the left with the seal of its research direction ("direction": the id of one of
+     lab.json "directions", named by "themeShort"; none, no seal), then gives the role, the period, the title,
+     a sentence on what it is about ("brief") and the funder; lab: false keeps one off the lab page */
+  function labGrants(h, l, ed) {
+    var dirs = {}, short = l.themeShort || {};
+    (l.directions || []).forEach(function (d) { dirs[d.id] = d; });
     var items = (h.grants || []).filter(function (g) { return g.lab !== false; }).map(function (g) {
-      var role = g.role || {}, brief = g.brief || {};
-      return [
-        '<article class="grant reveal">',
-        '  <p class="grant__meta">' + (role.en || role.zh ? '<span class="grant__role' + (g.level ? " grant__role--" + attr(g.level) : "") + '">' + bi(role) + "</span>" : "") +
+      var role = g.role || {}, brief = g.brief || {}, d = g.direction ? dirs[g.direction] : null, lines = ['<article class="grant reveal">'];
+      if (d) {
+        lines.push('  <p class="grant__dir grant__dir--' + attr(d.id) + '"><span class="grant__seal" aria-hidden="true">' + text(d.seal) + "</span>" +
+          '<span class="grant__dirname">' + bi(short[d.id] || d.title || {}) + "</span></p>");
+      }
+      lines.push('  <div class="grant__body">',
+        '    <p class="grant__meta">' + (role.en || role.zh ? '<span class="grant__role' + (g.level ? " grant__role--" + attr(g.level) : "") + '">' + bi(role) + "</span>" : "") +
           (g.period ? '<span class="grant__period">' + text(g.period) + "</span>" : "") + "</p>",
-        '  <h3 class="grant__title">' + bi(g.title) + "</h3>"
-      ].concat(brief.en || brief.zh ? indent(biBlock("p", "grant__brief", brief), "  ") : [],
-        ['  <p class="grant__funder">' + bi(g.funder) + "</p>", "</article>"]).join("\n");
+        '    <h3 class="grant__title">' + bi(g.title) + "</h3>");
+      if (brief.en || brief.zh) lines = lines.concat(indent(biBlock("p", "grant__brief", brief), "    "));
+      lines.push('    <p class="grant__funder">' + bi(g.funder) + "</p>", "  </div>", "</article>");
+      return lines.join("\n");
     });
     return items.concat(ed ? [sharedNote(ed, "科研项目")] : []).join("\n");
   }
@@ -1010,7 +1018,7 @@
       "lab-news": (ed ? [ADD(ed, "stories", "div")] : []).concat((l.stories || []).map(function (s, i) { return story(s, i, l, ed); })).join("\n"),
       "lab-filters": filters(h, pubs, l),
       "lab-publications": (ed ? sharedNote(ed, "论文") + "\n" : "") + labPublications(h, pubs, l),
-      "lab-grants": labGrants(h, ed),
+      "lab-grants": labGrants(h, l, ed),
       "lab-contact-intro": bi(l.contactIntro, ed, "lab.contactIntro", true),
       "lab-contact": labContact(l, ed),
       "lab-credits": credits(l),

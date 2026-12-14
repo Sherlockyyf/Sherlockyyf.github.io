@@ -243,6 +243,7 @@
         "zh": "深圳大学子课题负责人"
       },
       "level": "",
+      "direction": "embodied",
       "title": {
         "en": "Multimodal Intelligent Perception and Skill-Enhanced Learning Mechanisms for Robots in Home Environments",
         "zh": "面向家庭环境的机器人多模态智能感知与技能增强学习机制研究"
@@ -264,6 +265,7 @@
         "zh": "主持"
       },
       "level": "solid",
+      "direction": "visual",
       "title": {
         "en": "Reliability Evaluation and Controllable Editing Mechanisms for Generative Image Editing",
         "zh": "生成式图像编辑的可靠性评估与可控编辑机制研究"
@@ -285,6 +287,7 @@
         "zh": "主要参与人"
       },
       "level": "muted",
+      "direction": "embodied",
       "title": {
         "en": "Embodied-Intelligence Foundation Models for Industrial Humanoid Robots",
         "zh": "人形机器人工业具身智能基座大模型与垂直领域示范应用"
@@ -306,6 +309,7 @@
         "zh": "主要负责人"
       },
       "level": "",
+      "direction": "understand",
       "title": {
         "en": "Intelligent Models for Multimodal Information Retrieval, Review and Moderation",
         "zh": "多模态信息检索、审查与管控智能模型研究"
@@ -327,6 +331,7 @@
         "zh": "参与"
       },
       "level": "muted",
+      "direction": "trust",
       "title": {
         "en": "AI Virtual Patients for Clinical Teaching in Gastroenterology",
         "zh": "面向消化科临床教学的AI虚拟病人技术研究与应用"
@@ -348,6 +353,7 @@
         "zh": "参与"
       },
       "level": "muted",
+      "direction": "visual",
       "title": {
         "en": "Deep Learning Based on Graph Convolutional Networks and Disentangled Learning",
         "zh": "基于图卷积神经网络和解耦学习的深度学习研究"
@@ -369,6 +375,7 @@
         "zh": "参与"
       },
       "level": "muted",
+      "direction": "embodied",
       "title": {
         "en": "Key Theories and Technologies of Human–Robot Collaboration Based on Imitation Learning from Demonstration",
         "zh": "基于示教模仿学习的人机协同关键理论与技术"
