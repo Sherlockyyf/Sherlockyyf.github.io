@@ -962,7 +962,7 @@
   /* the PI's research and industry projects (data/home.json "grants", edited on the homepage), one per row:
      the role, the period, the title, a sentence on what it is about ("brief") and the funder. A row is
      stamped with the seal of its research direction ("direction": the id of one of lab.json "directions",
-     named by "themeShort"; none, no seal), which lab.css sets in a left column level with the brief;
+     named by "themeShort"; none, no seal), which lab.css sets in a left column, centred on the row;
      lab: false keeps one off the lab page */
   function labGrants(h, l, ed) {
     var dirs = {}, short = l.themeShort || {};

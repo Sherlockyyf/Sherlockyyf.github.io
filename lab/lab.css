@@ -2043,7 +2043,7 @@ main {
 /* ==========================================================================
    2026-12-14: research grants as one list. Each row is stamped in a left column with the
    seal of its research direction (home.json grant "direction"), as small as the papers'
-   seals and level with the brief, the middle line of title, brief and funder; the
+   seals and centred on the row's four lines (role and period, title, brief, funder); the
    direction's name hangs under the seal
    ========================================================================== */
 .grants { display: block; }
@@ -2051,7 +2051,7 @@ main {
 .grant {
   display: grid;
   grid-template-columns: 104px minmax(0, 1fr);
-  grid-template-areas: ". meta" ". title" "dir brief" ". funder";
+  grid-template-areas: "dir meta" "dir title" "dir brief" "dir funder";
   column-gap: 36px;
   align-items: start;
 }
@@ -2062,14 +2062,14 @@ main {
 .grant > .grant__brief { grid-area: brief; min-width: 0; max-width: 46em; }   /* one language shows at a time */
 .grant > .grant__funder { grid-area: funder; min-width: 0; }
 
-/* a line of no height through the middle of the brief (past its 8px top margin), whatever
-   its number of lines; the seal is centred on it and the name hangs below */
+/* a line of no height through the middle of the row (from the top of the role to the foot of
+   the funder), whatever its number of lines; the seal is centred on it and the name hangs below */
 .grant > .grant__dir {
   grid-area: dir;
   align-self: center;
   position: relative;
   height: 0;
-  margin: 8px 0 0;
+  margin: 0;
 }
 
 .grant > .grant__dir .grant__seal {
