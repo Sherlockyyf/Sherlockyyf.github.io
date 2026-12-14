@@ -59,6 +59,10 @@
     "projects": {
       "en": "Projects",
       "zh": "科研项目"
+    },
+    "partners": {
+      "en": "Industry Partners",
+      "zh": "企业合作"
     }
   },
   "projects": [
@@ -609,6 +613,98 @@
       "zh": "具身智能"
     }
   },
+  "partners": [
+    {
+      "logo": "images/partners/foxconn.png",
+      "logoWidth": 480,
+      "logoHeight": 102,
+      "name": {
+        "en": "Foxconn",
+        "zh": "富士康"
+      }
+    },
+    {
+      "logo": "images/partners/chinamobile.png",
+      "logoWidth": 480,
+      "logoHeight": 148,
+      "name": {
+        "en": "China Mobile",
+        "zh": "中国移动"
+      }
+    },
+    {
+      "logo": "images/partners/huawei.png",
+      "logoWidth": 480,
+      "logoHeight": 105,
+      "name": {
+        "en": "Huawei",
+        "zh": "华为"
+      }
+    },
+    {
+      "logo": "images/partners/ubtech.png",
+      "logoWidth": 437,
+      "logoHeight": 109,
+      "name": {
+        "en": "UBTECH Robotics",
+        "zh": "优必选"
+      }
+    },
+    {
+      "logo": "images/partners/engineai.png",
+      "logoWidth": 480,
+      "logoHeight": 127,
+      "name": {
+        "en": "EngineAI Robotics",
+        "zh": "众擎机器人"
+      }
+    },
+    {
+      "logo": "images/partners/yibao.png",
+      "logoWidth": 480,
+      "logoHeight": 169,
+      "name": {
+        "en": "Billion Fort Group",
+        "zh": "亿堡集团"
+      }
+    },
+    {
+      "logo": "images/partners/dasen.png",
+      "logoWidth": 480,
+      "logoHeight": 87,
+      "name": {
+        "en": "Dasen Lighting",
+        "zh": "达森灯光"
+      }
+    },
+    {
+      "logo": "images/partners/shunli.png",
+      "logoWidth": 373,
+      "logoHeight": 180,
+      "name": {
+        "en": "Shunli Logistics",
+        "zh": "顺力物流"
+      }
+    },
+    {
+      "logo": "",
+      "logoWidth": null,
+      "logoHeight": null,
+      "name": {
+        "en": "Yingtai Sports",
+        "zh": "英泰体育"
+      }
+    },
+    {
+      "logo": "images/partners/yangxiansheng.png",
+      "logoWidth": 194,
+      "logoHeight": 37,
+      "name": {
+        "en": "Master Yang Pastry",
+        "zh": "杨先生糕点"
+      }
+    }
+  ],
   "contactIntro": {
     "en": "Research and business collaborations are welcome. Get in touch:",
     "zh": "欢迎科研与商业合作，有合作意向欢迎联系我们："

@@ -34,7 +34,7 @@
     [/^home\.grants/, "科研项目"], [/^home\.service/, "学术服务"], [/^home\.footer/, "页脚"],
     [/^lab\.hero/, "首屏文字"], [/^lab\.headings/, "栏目标题"], [/^lab\.projects/, "代表作"],
     [/^lab\.stories/, "最新动态"], [/^lab\.about/, "实验室简介"], [/^lab\.acronym/, "MUSE 释义"],
-    [/^lab\.pi/, "负责人链接"], [/^lab\.directions/, "研究方向"], [/^lab\.contact/, "联系方式"],
+    [/^lab\.pi/, "负责人链接"], [/^lab\.directions/, "研究方向"], [/^lab\.partners/, "企业合作"], [/^lab\.contact/, "联系方式"],
     [/^news/, "动态"], [/^pubs/, "论文"]
   ];
 
@@ -169,6 +169,7 @@
       data.lab.directions.forEach(function (d) { used[coverOf(d).src] = true; });
       data.lab.projects.forEach(function (x) { used[x.visual] = true; });
       data.lab.stories.forEach(function (s) { used[s.image] = true; });
+      (data.lab.partners || []).forEach(function (x) { used[x.logo] = true; });
     }
     return used;
   }
@@ -567,6 +568,19 @@
         if (clean(c.url) && !/^(https?:\/\/|mailto:|\.\/|[\w.-]+\/)/i.test(clean(c.url))) return ["链接要以 https:// 或 mailto: 开头。", "url"];
       },
       label: function (c) { return c.label.zh || c.label.en || c.value.zh || c.value.en; }
+    },
+    labPartners: {
+      name: "合作企业", add: "添加合作企业", at: "end", move: true, remove: true,
+      list: function () { return data.lab.partners || (data.lab.partners = []); },
+      blank: function () { return { logo: "", logoWidth: null, logoHeight: null, name: { en: "", zh: "" } }; },
+      fields: [
+        { k: "logo", t: "image", label: "Logo", optional: "可选，没有 Logo 时只显示名称", dir: "images/partners/", width: 480, type: "image/png",
+          size: ["logoWidth", "logoHeight"], name: function (x) { return slug((x.name || {}).en) || "partner"; },
+          hint: "最好是透明底的 PNG，四周不留白边；Logo 会放在白色小方块上。" },
+        { k: "name", bi: true, label: "企业名称", hint: "例如 华为 / Huawei" }
+      ],
+      validate: function (x) { if (!clean(x.name.zh) && !clean(x.name.en)) return ["请填写企业名称。", "name.zh"]; },
+      label: function (x) { return x.name.zh || x.name.en; }
     }
   };
 
@@ -1359,6 +1373,7 @@
           item.cover = [{ src: path, alt: clean(formField("cover-alt").value) }];
         } else {
           item[key] = path;
+          if (f.size) { item[f.size[0]] = img.width; item[f.size[1]] = img.height; }
         }
         imageInfo(f, img.width + " × " + img.height + " · " + S.formatSize(img.blob.size) + "，发布时一起上传。");
         readForm();
@@ -1383,6 +1398,7 @@
     } else {
       dropPending(item[key]);
       item[key] = "";
+      if (f.size) { item[f.size[0]] = null; item[f.size[1]] = null; }
     }
     drawer.dirty = true;
     imageInfo(f);

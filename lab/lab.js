@@ -48,7 +48,8 @@
     var spy = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (!en.isIntersecting) return;
-        navLinks.forEach(function (a) { a.classList.toggle("is-active", a.getAttribute("href") === "#" + en.target.id); });
+        var id = en.target.getAttribute("data-nav") || en.target.id;   // a section with no link of its own lights its parent's (partners: projects)
+        navLinks.forEach(function (a) { a.classList.toggle("is-active", a.getAttribute("href") === "#" + id); });
       });
     }, { rootMargin: "-45% 0px -50% 0px" });
     all(".hero, main > section").forEach(function (s) { spy.observe(s); });

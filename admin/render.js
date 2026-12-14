@@ -413,9 +413,9 @@
      what only the lab page shows: the hero's tagline and topics, section headings, introduction, the MUSE
      acronym, research directions, featured work (each with its own page), news stories and contact.
      With ed these carry data-yy* hooks like the homepage. */
-  var LAB_HEADINGS = ["about", "research", "work", "news", "publications", "projects", "contact"];
+  var LAB_HEADINGS = ["about", "research", "work", "news", "publications", "projects", "partners", "contact"];
   var LAB_REGIONS = ["lab-tagline", "lab-topics", "lab-latest", "lab-about", "lab-pi", "lab-acronym", "lab-research", "lab-work",
-    "lab-news", "lab-filters", "lab-publications", "lab-grants", "lab-contact-intro", "lab-contact", "lab-credits", "lab-updated"]
+    "lab-news", "lab-filters", "lab-publications", "lab-grants", "lab-partners", "lab-contact-intro", "lab-contact", "lab-credits", "lab-updated"]
     .concat(LAB_HEADINGS.map(function (k) { return "lab-h-" + k; }));
   var VENUES = {   // full names for the citations on project pages
     EMNLP: "Proceedings of the {y} Conference on Empirical Methods in Natural Language Processing",
@@ -983,6 +983,27 @@
     return items.concat(ed ? [sharedNote(ed, "科研项目")] : []).join("\n");
   }
 
+  /* a logo's size on its tile: every logo covers about the same area, so a long wordmark and a square mark
+     weigh alike (w × h is the file's own size; without it a logo counts as three times as wide as tall) */
+  function logoSize(w, h) {
+    var r = w > 0 && h > 0 ? w / h : 3, ht = Math.sqrt(4000 / r), wd = ht * r;
+    if (ht > 56) { ht = 56; wd = ht * r; }
+    if (wd > 156) { wd = 156; ht = wd / r; }
+    return [Math.round(wd), Math.round(ht)];
+  }
+
+  /* the lab's industry partners (data/lab.json "partners"): each firm's logo on a small white tile with its
+     name underneath ("logoWidth" × "logoHeight" is the logo file's size); a firm with no logo shows its name alone */
+  function labPartners(l, ed) {
+    var items = (l.partners || []).map(function (x, i) {
+      var size = logoSize(x.logoWidth, x.logoHeight);
+      return '<li class="firm reveal"' + I(ed, "labPartners", i) + ">" + (x.logo ? '<img class="firm__logo" src="' + attr(rebase(x.logo)) +
+        '" width="' + size[0] + '" height="' + size[1] + '" alt="" loading="lazy" decoding="async">' : "") +
+        '<span class="firm__name' + (x.logo ? "" : " firm__name--alone") + '">' + bi(x.name, ed, "lab.partners." + i + ".name") + "</span></li>";
+    });
+    return items.concat(ed ? [ADD(ed, "labPartners", "li")] : []).join("\n");
+  }
+
   function labContact(l, ed) {
     var items = ((l.contact || {}).items || []).map(function (x, i) {
       var path = "lab.contact.items." + i, value = bi(x.value, ed, path + ".value");
@@ -1019,6 +1040,7 @@
       "lab-filters": filters(h, pubs, l),
       "lab-publications": (ed ? sharedNote(ed, "论文") + "\n" : "") + labPublications(h, pubs, l),
       "lab-grants": labGrants(h, l, ed),
+      "lab-partners": labPartners(l, ed),
       "lab-contact-intro": bi(l.contactIntro, ed, "lab.contactIntro", true),
       "lab-contact": labContact(l, ed),
       "lab-credits": credits(l),

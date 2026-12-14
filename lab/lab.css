@@ -2103,3 +2103,61 @@ main {
   .grant > .grant__dir .grant__seal, .grant > .grant__dir .grant__dirname { position: static; margin: 0; }
   .grant > .grant__dir .grant__dirname { font-size: 13px; text-align: left; }
 }
+
+/* ==========================================================================
+   2026-12-14: industry partners, after the research grants. Each firm's real logo on a small
+   white tile, as the homepage shows company logos, with its name in small grey type below.
+   render.js sizes every logo to about the same area, so wordmarks and square marks weigh
+   alike; the logo sits in a band of fixed height so the names line up along a row
+   ========================================================================== */
+.firms {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.firm {
+  display: grid;
+  grid-template-rows: 60px auto;
+  align-items: center;
+  justify-items: center;
+  row-gap: 14px;
+  min-width: 0;
+  padding: 24px 14px 16px;
+  border: 1px solid #e3e7ee;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+
+.firm__logo {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.firm__name {
+  max-width: 100%;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* a firm with no logo yet: its name, larger, where the logo would be */
+.firm__name--alone { grid-row: 1; font-size: 17px; font-weight: 700; color: var(--heading); }
+
+@media (max-width: 900px) {
+  .firms { gap: 12px; }
+  .firm { padding: 20px 10px 14px; }
+}
+
+/* phones: two to a row */
+@media (max-width: 700px) {
+  .firms { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .firm { grid-template-rows: 52px auto; row-gap: 10px; padding: 18px 10px 12px; }
+}
