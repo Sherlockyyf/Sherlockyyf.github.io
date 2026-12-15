@@ -1339,14 +1339,14 @@ img {
    and motion are available; main.js adds .is-visible as blocks enter view. */
 .js-reveal :is(.author > *, .main-heading, .tagline, .page__content > p, .section > h2, .section > p,
   .news-list li, .lab-banner, .theme-card, .applications, .pub-button-container, .pub-legend,
-  #core-publications .publication-card, .experience-card, .grant-list > li, .grant-more, #service li) {
+  #core-publications .publication-card, .experience-card, .grant-list > li, .grant-more, .marquee, #service li) {
   transition: opacity 0.75s var(--ease-out) var(--reveal-delay, 0s), translate 0.75s var(--ease-out) var(--reveal-delay, 0s),
     transform 0.25s ease, box-shadow 0.3s ease, border-color 0.3s ease, color 0.25s ease;
 }
 
 .js-reveal :is(.author > *, .main-heading, .tagline, .page__content > p, .section > h2, .section > p,
   .news-list li, .lab-banner, .theme-card, .applications, .pub-button-container, .pub-legend,
-  #core-publications .publication-card, .experience-card, .grant-list > li, .grant-more, #service li):not(.is-visible) {
+  #core-publications .publication-card, .experience-card, .grant-list > li, .grant-more, .marquee, #service li):not(.is-visible) {
   opacity: 0;
   translate: 0 24px;
 }
@@ -1805,4 +1805,186 @@ body { background: #f7f8fb; }
 @media (max-width: 720px) {
   .main-heading { font-size: 2.1em; }
   .page__content .tagline { font-size: 17px; }
+}
+
+/* ==========================================================================
+   2026-12-15 industry partners: the lab's partner logos drift sideways through one white band
+   (render.js partnerStrip writes the list twice; main.js wires the pause button)
+   ========================================================================== */
+.marquee {
+  position: relative;
+  border: 1px solid #e3e7ee;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+
+.marquee:not(:has(li)) { display: none; }
+
+/* the band's two ends fade out, so logos come in and leave softly */
+.marquee__viewport {
+  overflow: hidden;
+  padding: 22px 0 16px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 64px, #000 calc(100% - 64px), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 64px, #000 calc(100% - 64px), transparent);
+}
+
+/* sliding the strip left by half brings back where it began: one firm goes by every 4.6 s (about 37 px a second) */
+.marquee__track {
+  display: flex;
+  width: max-content;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  animation: marquee calc(var(--n, 10) * 4.6s) linear infinite;
+}
+
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+.marquee.is-paused .marquee__track,
+.marquee.is-away .marquee__track { animation-play-state: paused; }
+
+@media (hover: hover) and (pointer: fine) {
+  .marquee:hover .marquee__track { animation-play-state: paused; }
+}
+
+.marquee__item {
+  display: grid;
+  flex: none;
+  grid-template-rows: 44px auto;
+  align-items: center;
+  justify-items: center;
+  row-gap: 10px;
+  width: 168px;
+}
+
+.marquee__logo {
+  display: block;
+  max-width: 132px;
+  height: auto;
+}
+
+.marquee__name {
+  max-width: 150px;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.marquee__name--alone {
+  grid-row: 1;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--heading);
+}
+
+/* pause / play: a small round button at the band's right end, over the faded part */
+.marquee__pause {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-top: -16px;
+  padding: 0;
+  border: 1px solid #e3e7ee;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.marquee__pause[hidden] { display: none; }
+
+/* while the button shows, the logos fade out before they reach it */
+@media (prefers-reduced-motion: no-preference) {
+  .marquee:has(.marquee__pause:not([hidden])) .marquee__viewport { margin-right: 52px; }
+}
+
+.marquee__pause::before {  /* a 44 px target for a finger */
+  content: "";
+  position: absolute;
+  inset: -7px;
+}
+
+.marquee__pause:hover {
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+
+.marquee__pause:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.marquee__pause svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.marquee__icon-play { display: none; fill: currentColor; stroke-width: 1.6; }
+.marquee__pause[aria-pressed="true"] .marquee__icon-pause { display: none; }
+.marquee__pause[aria-pressed="true"] .marquee__icon-play { display: inline; }
+
+/* in the editor the strip holds still, written once */
+.marquee__track--still {
+  flex-wrap: wrap;
+  justify-content: center;
+  row-gap: 18px;
+  width: auto;
+  animation: none;
+}
+
+@media (max-width: 720px) {
+  .marquee__viewport {
+    padding: 18px 0 14px;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 40px), transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 40px), transparent);
+  }
+
+  .marquee__item {
+    grid-template-rows: 38px auto;
+    row-gap: 8px;
+    width: 136px;
+  }
+
+  .marquee__logo { max-width: 112px; }
+  .marquee__name { max-width: 124px; font-size: 12px; }
+  .marquee__pause { right: 8px; }
+}
+
+@media (max-width: 720px) and (prefers-reduced-motion: no-preference) {
+  .marquee:has(.marquee__pause:not([hidden])) .marquee__viewport { margin-right: 44px; }
+}
+
+/* without motion every firm shows at once, in centred rows, and the button goes */
+@media (prefers-reduced-motion: reduce) {
+  .marquee__viewport {
+    padding: 20px 12px 14px;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .marquee__track {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 18px;
+    width: auto;
+    animation: none;
+  }
+
+  .marquee__item[aria-hidden="true"],
+  .marquee__pause { display: none; }
 }

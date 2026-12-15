@@ -17,10 +17,11 @@
   var ICON_CLASS = { uni: "icon icon--szu", lab: "icon icon--accent" };
   var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
-  /* the generated parts of index.html, each between <!-- name:start --> and <!-- name:end --> */
+  /* the generated parts of index.html, each between <!-- name:start --> and <!-- name:end -->
+     ("partners" comes from data/lab.json: without the lab's data it is left as it is) */
   var REGIONS = ["profile", "contacts", "intro", "h-news", "news", "h-research", "lab", "themes", "applications",
     "h-publications", "selected", "publications", "h-experience", "experience", "h-grants", "grants",
-    "grants-earlier", "h-service", "service", "footer"];
+    "grants-earlier", "h-partners", "partners", "h-service", "service", "footer"];
 
   /* every news entry and paper is written with these keys, in this order
      (lab: false keeps a news entry off the lab page) */
@@ -343,6 +344,32 @@
       .concat(indent(items, "  "), ["</ul>"]).join("\n");
   }
 
+  /* ---------- industry partners (data/lab.json "partners", edited on the lab page) ----------
+     The homepage shows them as one band of logos drifting sideways (style.css .marquee): each firm's logo, a little
+     smaller than on the lab's tiles, over its name. The list is written out twice (more often when it is short), so
+     sliding the strip by half brings back where it began and the loop has no seam; the copies are hidden from screen
+     readers, and --n (the firms in one half) sets how long a round takes. In edit mode the strip holds still, written
+     once, under a note on where to change it. */
+  var STRIP_SLOT = 168, STRIP_WIDEST = 1200;  // px: a firm's slot (style.css .marquee__item), and more than the band is ever wide
+
+  function partnerStrip(l, ed) {
+    var firms = (l.partners || []).filter(function (x) { return x.logo || pick(x.name, "en") || pick(x.name, "zh"); });
+    var item = function (x, copy) {
+      var size = logoSize(x.logoWidth, x.logoHeight, 2600, 44, 132);
+      return '<li class="marquee__item"' + (copy ? ' aria-hidden="true"' : "") + ">" + (x.logo ? '<img class="marquee__logo" src="' +
+        attr(rebase(x.logo)) + '" width="' + size[0] + '" height="' + size[1] + '" alt="" loading="lazy" decoding="async">' : "") +
+        '<span class="marquee__name' + (x.logo ? "" : " marquee__name--alone") + '">' + bi(x.name) + "</span></li>";
+    };
+    if (ed) {
+      return ['<p class="yy-note">合作企业和实验室网站共用：请在实验室网站的编辑模式里添加、删除、调整顺序或换 Logo，发布后两边一起更新。</p>',
+        '<ul class="marquee__track marquee__track--still">'].concat(indent(firms.map(function (x) { return item(x, false); }), "  "), ["</ul>"]).join("\n");
+    }
+    if (!firms.length) return "";
+    var times = Math.ceil(STRIP_WIDEST / (firms.length * STRIP_SLOT)), lines = [];
+    for (var k = 0; k < 2 * times; k++) firms.forEach(function (x) { lines.push(item(x, k > 0)); });
+    return ['<ul class="marquee__track" style="--n: ' + firms.length * times + '">'].concat(indent(lines, "  "), ["</ul>"]).join("\n");
+  }
+
   function footer(h, ed) {
     var f = h.footer || {}, m = /^(\d{4})-(\d{1,2})/.exec(f.updated || "") || [], year = m[1] || "", month = +m[2] || 0;
     var name = ((h.profile || {}).name || {}).en || "";
@@ -384,6 +411,8 @@
       "h-grants": heading(h, "grants", "grants", ed),
       grants: (h.grants || []).map(function (g, i) { return grantItem(g, i, "grants", ed); }).join("\n"),
       "grants-earlier": grantsEarlier(h, ed),
+      "h-partners": heading(h, "partners", "", ed),
+      partners: data.lab ? partnerStrip(data.lab, ed) : undefined,
       "h-service": heading(h, "service", "service", ed),
       service: list(h.service || [], function (s, i) { return "<li" + I(ed, "service", i) + ">" + bi(s, ed, "home.service." + i, true) + "</li>"; }),
       footer: footer(h, ed)
@@ -404,7 +433,7 @@
 
   function build(html, data) {
     var parts = sections(data, false);
-    REGIONS.forEach(function (name) { html = region(html, name, parts[name]); });
+    REGIONS.forEach(function (name) { if (parts[name] !== undefined) html = region(html, name, parts[name]); });
     return html;
   }
 
@@ -984,11 +1013,15 @@
   }
 
   /* a logo's size on its tile: every logo covers about the same area, so a long wordmark and a square mark
-     weigh alike (w × h is the file's own size; without it a logo counts as three times as wide as tall) */
-  function logoSize(w, h) {
-    var r = w > 0 && h > 0 ? w / h : 3, ht = Math.sqrt(4000 / r), wd = ht * r;
-    if (ht > 56) { ht = 56; wd = ht * r; }
-    if (wd > 156) { wd = 156; ht = wd / r; }
+     weigh alike (w × h is the file's own size; without it a logo counts as three times as wide as tall).
+     The lab's tiles take the defaults (4000 px², at most 56 tall and 156 wide); the homepage's strip passes smaller ones */
+  function logoSize(w, h, area, maxH, maxW) {
+    area = area || 4000;
+    maxH = maxH || 56;
+    maxW = maxW || 156;
+    var r = w > 0 && h > 0 ? w / h : 3, ht = Math.sqrt(area / r), wd = ht * r;
+    if (ht > maxH) { ht = maxH; wd = ht * r; }
+    if (wd > maxW) { wd = maxW; ht = wd / r; }
     return [Math.round(wd), Math.round(ht)];
   }
 

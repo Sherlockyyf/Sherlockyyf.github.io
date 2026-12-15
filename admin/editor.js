@@ -41,6 +41,7 @@
   var repo = null;
   var data = null;                 // { home, news, pubs } as being edited
   var base = null;                 // the same, serialized as it is on the site
+  var labShown = null;             // on the homepage: data/lab.json as the site has it, only to draw the partners (edited on the lab page)
   var headSha = "", prevHead = "";
   var uploads = {}, urls = {};     // repository path -> base64 waiting to be published / object URL for showing it
   var changes = [], undoStack = [];
@@ -614,10 +615,10 @@
   function renderAll() {
     clearTimeout(renderTimer);
     stale = false;
-    var d = { home: data.home, news: data.news, publications: data.pubs, lab: data.lab };
+    var d = { home: data.home, news: data.news, publications: data.pubs, lab: data.lab || labShown };
     var parts = PAGE === "lab" ? R.labParts(d, true) : R.sections(d, true);
-    regionNames().forEach(function (name) {
-      if (PAGE !== "lab" || !LAB_FIXED[name]) setRegion(name, withFiles(parts[name]));
+    regionNames().forEach(function (name) {  // a part left undefined (the homepage's partners without the lab's data) stays as it is
+      if ((PAGE !== "lab" || !LAB_FIXED[name]) && parts[name] !== undefined) setRegion(name, withFiles(parts[name]));
     });
     decorate();
     updateBar();
@@ -1560,7 +1561,7 @@
     l.hero.tagline = pair(l.hero.tagline);
     l.hero.topics = l.hero.topics || [];
     l.headings = l.headings || {};
-    ["about", "research", "work", "news", "publications", "projects", "contact"].forEach(function (k) { l.headings[k] = pair(l.headings[k]); });
+    ["about", "research", "work", "news", "publications", "projects", "partners", "contact"].forEach(function (k) { l.headings[k] = pair(l.headings[k]); });
     l.projects = (l.projects || []).map(function (x) {
       x.blurb = pair(x.blurb);
       x.points = x.points || [];
@@ -1612,7 +1613,7 @@
           base = serialized(data);
         });
       }
-      return Promise.all([readData(sha), repo.read("index.html", sha)]).then(function (r) {
+      return Promise.all([readData(sha), repo.read("index.html", sha), readLab(sha)]).then(function (r) {
         try {
           R.build(r[1], { home: r[0].home, news: r[0].news, publications: r[0].pubs });
         } catch (e) {
@@ -1621,6 +1622,7 @@
         headSha = sha;
         data = r[0];
         base = serialized(data);
+        labShown = r[2] && r[2].data;
       });
     });
   }
@@ -1661,13 +1663,14 @@
   }
 
   /* the lab page: data/lab.json, lab/index.html and the project pages, rebuilt with the homepage's
-     latest news and papers */
+     latest news and papers; and the homepage, which shows the lab's partners */
   function publishLab(isRetry) {
     var text = R.serialize(data.lab);
     busy("正在读取网站的最新版本…");
     return repo.head().then(function (head) {
       if (head === prevHead) head = headSha;  // GitHub can briefly report the branch as it was before our last publish
-      return Promise.all([readData(head), repo.read("lab/index.html", head), repo.read("data/lab.json", head)]).then(function (r) {
+      var homePage = repo.read("index.html", head).catch(function () { return null; });
+      return Promise.all([readData(head), repo.read("lab/index.html", head), repo.read("data/lab.json", head), homePage]).then(function (r) {
         if (head !== headSha && R.serialize(normalizeLab(parseJson(r[2], "data/lab.json"))) !== base.lab) {
           var e = new Error("实验室网站的内容在别处被改过（比如在另一台设备上发布过）。为了不覆盖那边的修改，这次没有发布。请记下你的修改，点“重新载入”后再改一次。");
           e.conflict = true;
@@ -1678,6 +1681,9 @@
         var files = [];
         if (text !== base.lab) files.push({ path: "data/lab.json", text: text });
         if (html !== r[1]) files.push({ path: "lab/index.html", text: html });
+        var homeHtml = null;
+        try { homeHtml = r[3] && R.build(r[3], d); } catch (e) {}
+        if (homeHtml && homeHtml !== r[3]) files.push({ path: "index.html", text: homeHtml });
         usedUploads().forEach(function (p) { files.push({ path: p, base64: uploads[p] }); });
         return projectFiles(d, head).then(function (pages) {
           files = files.concat(pages);
@@ -1718,7 +1724,8 @@
         return Promise.all([repo.read("index.html", head), readLab(head)]);
       }).then(function (r) {
         var remoteIndex = r[0], lab = r[1];
-        var html = R.build(remoteIndex, { home: home, news: data.news, publications: data.pubs });
+        if (lab) labShown = lab.data;  // the partners as the lab page has them now
+        var html = R.build(remoteIndex, { home: home, news: data.news, publications: data.pubs, lab: labShown });
         var files = [];
         if (texts.home !== base.home) files.push({ path: "data/home.json", text: texts.home });
         if (texts.news !== base.news) files.push({ path: "data/news.json", text: texts.news });

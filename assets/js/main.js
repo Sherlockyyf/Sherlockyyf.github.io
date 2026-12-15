@@ -113,15 +113,18 @@
 
   /* ---------- highlight the section in view ---------- */
   var navLinks = Array.prototype.slice.call(document.querySelectorAll(".site-nav a[href^='#']"));
+  /* a section with no link of its own (data-nav) lights its neighbour's: partners → grants */
   var sections = navLinks
     .map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); })
-    .filter(Boolean);
+    .filter(Boolean)
+    .concat(Array.prototype.slice.call(document.querySelectorAll("section[data-nav]")))
+    .sort(function (a, b) { return a.compareDocumentPosition(b) & 4 ? -1 : 1; });  // in page order
   if ("IntersectionObserver" in window && sections.length) {
     var visible = {};
     var spy = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) { visible[entry.target.id] = entry.isIntersecting; });
       var current = null;
-      sections.forEach(function (s) { if (visible[s.id] && !current) current = s.id; });
+      sections.forEach(function (s) { if (visible[s.id] && !current) current = s.getAttribute("data-nav") || s.id; });
       if (!current) return;
       navLinks.forEach(function (a) {
         a.classList.toggle("is-active", a.getAttribute("href") === "#" + current);
@@ -134,7 +137,7 @@
   var REVEAL = [
     ".author > *", ".main-heading", ".tagline", ".page__content > p", ".section > h2", ".section > p",
     ".news-list li", ".lab-banner", ".theme-card", ".applications", ".pub-button-container", ".pub-legend",
-    "#core-publications .publication-card", ".experience-card", ".grant-list > li", ".grant-more", "#service li"
+    "#core-publications .publication-card", ".experience-card", ".grant-list > li", ".grant-more", ".marquee", "#service li"
   ].join(",");
   if (root.classList.contains("js-reveal")) {
     var items = Array.prototype.slice.call(document.querySelectorAll(REVEAL));
@@ -155,6 +158,30 @@
     items.forEach(function (el) { revealer.observe(el); });
     window.__revealReady = true;
   }
+
+  /* ---------- partners: the band of logos drifts by itself (style.css .marquee). It holds still while far off
+     screen, fetches its logos as it comes near (so none pops in at the edge), and its button stops it or starts it again */
+  document.querySelectorAll(".marquee").forEach(function (strip) {
+    var button = strip.querySelector(".marquee__pause");
+    if (button) {
+      button.hidden = false;
+      button.addEventListener("click", function () {
+        var paused = button.getAttribute("aria-pressed") !== "true";
+        button.setAttribute("aria-pressed", String(paused));
+        strip.classList.toggle("is-paused", paused);
+      });
+    }
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          strip.classList.toggle("is-away", !entry.isIntersecting);
+          if (entry.isIntersecting) {
+            strip.querySelectorAll("img[loading='lazy']").forEach(function (img) { img.loading = "eager"; });
+          }
+        });
+      }, { rootMargin: "400px 0px" }).observe(strip);
+    }
+  });
 
   /* ---------- scroll progress, header shadow, back-to-top ---------- */
   var bar = document.querySelector(".scroll-progress span");
