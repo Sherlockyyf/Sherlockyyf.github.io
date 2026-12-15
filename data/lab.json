@@ -62,7 +62,7 @@
     },
     "partners": {
       "en": "Industry Partners",
-      "zh": "企业合作"
+      "zh": "合作企业"
     }
   },
   "projects": [
@@ -687,12 +687,12 @@
       }
     },
     {
-      "logo": "",
-      "logoWidth": null,
-      "logoHeight": null,
+      "logo": "images/partners/eve.png",
+      "logoWidth": 480,
+      "logoHeight": 93,
       "name": {
-        "en": "Yingtai Sports",
-        "zh": "英泰体育"
+        "en": "EVE Energy",
+        "zh": "亿纬锂能"
       }
     },
     {

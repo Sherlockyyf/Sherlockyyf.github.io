@@ -34,7 +34,7 @@
     [/^home\.grants/, "科研项目"], [/^home\.service/, "学术服务"], [/^home\.footer/, "页脚"],
     [/^lab\.hero/, "首屏文字"], [/^lab\.headings/, "栏目标题"], [/^lab\.projects/, "代表作"],
     [/^lab\.stories/, "最新动态"], [/^lab\.about/, "实验室简介"], [/^lab\.acronym/, "MUSE 释义"],
-    [/^lab\.pi/, "负责人链接"], [/^lab\.directions/, "研究方向"], [/^lab\.partners/, "企业合作"], [/^lab\.contact/, "联系方式"],
+    [/^lab\.pi/, "负责人链接"], [/^lab\.directions/, "研究方向"], [/^lab\.partners/, "合作企业"], [/^lab\.contact/, "联系方式"],
     [/^news/, "动态"], [/^pubs/, "论文"]
   ];
 
